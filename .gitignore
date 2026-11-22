@@ -1,5 +1,11 @@
+# ---- 不需要上传到 GitHub 的大文件 / 构建产物 ----
+android/
+*.apk
+*.zip
+preview-*.png
 .edge-*/
 .verify-*.cjs
 node_modules/
 *.log
 .DS_Store
+Thumbs.db
