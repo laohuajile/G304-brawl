@@ -1,0 +1,19 @@
+{
+  "name": "G304 大乱斗",
+  "short_name": "G304",
+  "description": "十名角色的自动弹跳对战游戏",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#040a12",
+  "theme_color": "#040a12",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
