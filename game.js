@@ -218,7 +218,7 @@
       light: "#d6eaff",
       dark: "#24548f",
       glow: "rgba(125, 184, 255, 0.2)",
-      sprite: null,
+      sprite: "assets/characters/laojiang.png",
       summary: "围绕自身布置会射击的士兵，残血时用金圆券补充兵力。",
       active: {
         name: "反攻大陆",
@@ -341,7 +341,7 @@
       light: "#c8ffd6",
       dark: "#157a36",
       glow: "rgba(113, 224, 140, 0.22)",
-      sprite: null,
+      sprite: "assets/characters/zc.png",
       summary: "锁定冲撞后抱摔对手；被攻击时有概率飞天旋转反击。",
       active: {
         name: "绿色性侵",
@@ -389,7 +389,7 @@
       light: "#d1f0ff",
       dark: "#1a5f8f",
       glow: "rgba(127, 208, 255, 0.22)",
-      sprite: null,
+      sprite: "assets/characters/lutou.png",
       summary: "抱起对手超飞三次；碰撞时有概率偷走一个技能。",
       active: {
         name: "超飞",
@@ -413,7 +413,7 @@
       light: "#fff3c3",
       dark: "#80651b",
       glow: "rgba(215, 194, 122, 0.22)",
-      sprite: null,
+      sprite: "assets/characters/zhubi.png",
       summary: "三步上篮肘飞对手；受击时有概率长矛反弹并进入林冲状态。",
       active: {
         name: "三步上篮",
@@ -437,7 +437,7 @@
       light: "#e8ddff",
       dark: "#4f2e9b",
       glow: "rgba(186, 157, 255, 0.22)",
-      sprite: null,
+      sprite: "assets/characters/manba.png",
       summary: "开启防守反弹投掷物与体术；首次死亡后献祭对手血量复活。",
       active: {
         name: "四班钢门",
@@ -536,7 +536,7 @@
       light: "#ffd8c2",
       dark: "#a63b12",
       glow: "rgba(255, 138, 92, 0.24)",
-      sprite: null,
+      sprite: "assets/characters/jizhang.png",
       summary: "先扔丸子肉，六次后换成酸菜鱼；残血展开 KFC 领域投掷炸鸡。",
       active: {
         name: "丸子肉",
@@ -560,7 +560,7 @@
       light: "#f0e6c8",
       dark: "#6b5832",
       glow: "rgba(185, 163, 122, 0.24)",
-      sprite: null,
+      sprite: "assets/characters/shitou.png",
       summary: "扔出留下毒雾的臭鞋；召唤偶买噶撕咬对手。",
       active: {
         name: "大臭鞋",
@@ -584,7 +584,7 @@
       light: "#d6ffe4",
       dark: "#1f7a45",
       glow: "rgba(127, 220, 164, 0.24)",
-      sprite: null,
+      sprite: "assets/characters/chushi.png",
       summary: "投出会减速的篮球；吸收场上投掷物回血或强化下一次攻击。",
       active: {
         name: "篮球",
