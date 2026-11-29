@@ -1,0 +1,32 @@
+G304 大乱斗 · 网页版上传说明
+
+这个文件夹里的内容就是网页版游戏，请把「文件夹里的全部内容」上传到 GitHub 仓库根目录，
+让仓库里直接出现 index.html、game.js、assets、音频。
+
+上传后应该看到：
+  index.html
+  game.js
+  favicon.png
+  manifest.webmanifest
+  assets/
+  音频/
+
+方式一：GitHub 网页上传（本文件夹已控制在 25MB 单文件以内）
+  1. 打开你的仓库 https://github.com/laohuajile/G304-brawl
+  2. 点 Add file → Upload files
+  3. 把本文件夹里的所有文件和文件夹拖进去（assets、音频 也要拖）
+  4. Commit changes
+  5. 等 1～3 分钟，打开 https://laohuajile.github.io/G304-brawl/ 并 Ctrl+F5
+
+方式二：GitHub Desktop
+  1. File → Clone repository，克隆你的 G304-brawl 到本地
+  2. 把本文件夹里的全部内容复制进克隆目录（覆盖同名文件）
+  3. Commit to main → Push origin
+  4. 等 Pages 重新发布后访问上面的网址
+
+注意：
+  - 本文件夹已删除 57MB 的「战斗音乐4.mp3」，并在 game.js 的 BGM 列表里移除了它；
+    其余 BGM 不受影响。这样每个文件都低于 GitHub 网页上传的 25MB 限制。
+  - 请不要只上传 index.html，assets 和 音频 必须一起上传，否则图片和声音会缺失。
+  - 如果页面是 404，通常是文件没传到仓库根目录，或 Pages 还在构建，稍等再刷新。
+  - 本次是最新版本：包含角色调整（老蒋/铸币/丁丁/赵吊/六斤/ZC/扔子/鸡哥）。

@@ -74,7 +74,7 @@
       active: {
         name: "地漏",
         cooldown: 12,
-        short: "随机放置或投出两个地漏：放置的地漏触发一次即消失，每个 200 伤害并附加 4 秒流血；投出的地漏 200 伤害、无流血。",
+        short: "随机放置或投出两个地漏：放置的地漏触发一次即消失、8 秒后自动消失，每个 100 伤害并附加 4 秒流血；投出的地漏 100 伤害、无流血。",
         hud: "地漏 · 放置/投掷"
       },
       passive: {
@@ -95,7 +95,7 @@
       glow: "rgba(182, 156, 255, 0.2)",
       sprite: "assets/characters/rengzi.webp",
       portrait: "assets/portraits/rengzi.webp",
-      summary: "跳绳冷却好会自动展开 6.5 秒，期间闪避技能伤害。",
+      summary: "跳绳冷却好会自动展开 6.5 秒，期间自身移速大幅提升。",
       active: {
         name: "钢丝球",
         cooldown: 12,
@@ -105,7 +105,7 @@
       passive: {
         name: "跳绳",
         cooldown: 26,
-        short: "冷却好自动触发跳绳 6.5 秒，期间闪避技能伤害；触发后 26 秒冷却。",
+        short: "冷却好自动触发跳绳 6.5 秒，期间自身移速大幅提升（不再闪避技能）；触发后 26 秒冷却。",
         hud: "自动跳绳 6.5s"
       }
     },
@@ -170,7 +170,7 @@
       glow: "rgba(255, 155, 189, 0.2)",
       sprite: "assets/characters/liujin.webp",
       portrait: "assets/portraits/liujin.webp",
-      summary: "扔出高达零件，姥姥替他分担伤害；姥姥倒下后会触发一次追击。",
+      summary: "扔出高达零件，姥姥替他分担技能伤害；姥姥倒下后会追击并让对手本局减速。",
       active: {
         name: "胶佬",
         cooldown: 13,
@@ -180,7 +180,7 @@
       passive: {
         name: "姥姥附体",
         cooldown: 0,
-        short: "姥姥初始 300 生命，跟随六斤并每次分担 50 伤害；姥姥倒下时触发一次「对吗?!!」追击 250 伤害。",
+        short: "姥姥初始 300 生命，跟随六斤并替六斤承担技能伤害的 30%（不再承担固定伤害）；姥姥倒下时触发「对吗?!!」追击 250 伤害，并让对手本局移速减慢。",
         hud: "姥姥附体"
       }
     },
@@ -198,14 +198,14 @@
       summary: "胃袋冲撞锁定直冲并眩晕对手；身体相撞会激怒甲沟炎。",
       active: {
         name: "胃袋冲撞",
-        cooldown: 14,
+        cooldown: 15,
         short: "锁定 1 秒后直冲 0.8 秒，命中造成 200 伤害并眩晕 2 秒，冻结敌方技能冷却 2 秒。",
         hud: "锁定 1s → 冲撞 0.8s"
       },
       passive: {
         name: "甲沟炎",
         cooldown: 0,
-        short: "仅肉身相撞时 15% 概率触发，一局一次：喊出「你踩到我甲沟炎了！！」并追踪鞭腿 5 次，每次 125 伤害。",
+        short: "仅肉身相撞时 15% 概率触发，一局一次：追踪鞭腿 5 次，伤害 125 / 100 / 75 / 50 / 25；触发后丁丁永久减速并每秒损失 10 生命。",
         hud: "甲沟炎 15%"
       }
     },
@@ -219,18 +219,18 @@
       dark: "#24548f",
       glow: "rgba(125, 184, 255, 0.2)",
       sprite: null,
-      summary: "沿路布置会射击的士兵，残血时在海峡里拖慢敌人。",
+      summary: "围绕自身布置会射击的士兵，残血时用金圆券补充兵力。",
       active: {
         name: "反攻大陆",
-        cooldown: 22,
-        short: "3.5 秒内分两次在行进路线放置士兵🥶；每个士兵每 5 秒发射 100 伤害子弹，存在 15 秒后自动销毁，场上最多 2 个。",
+        cooldown: 20,
+        short: "3.5 秒内分两次在自身周围布置士兵🥶；士兵围绕老蒋，每个 30 血，每 5 秒发射 15 伤害子弹，并替老蒋承担 15% 伤害；最多同时存在 4 个。",
         hud: "布置士兵"
       },
       passive: {
-        name: "海岛奇兵",
-        cooldown: 0,
-        short: "生命低于 500 时，在场中央展开贯穿整个场地的抬腕海峡，减速敌方角色和敌方投掷物。",
-        hud: "海岛奇兵"
+        name: "金圆券大放送",
+        cooldown: 60,
+        short: "生命低于 500 时触发：将剩余生命的 20% 转化为金圆券，立即在身边增加 3 个士兵，并让所有士兵血量回满；冷却 60 秒。",
+        hud: "金圆券 CD60s"
       }
     },
     {
@@ -346,7 +346,7 @@
       active: {
         name: "绿色性侵",
         cooldown: 13,
-        short: "锁定 1 秒后 0.8 秒冲向对手，命中后双方停下，ZC 前后小幅度移动 3 次、每次 50 伤害。",
+        short: "锁定 1 秒后 0.8 秒冲向对手，命中后双方停下，ZC 前后小幅度移动 3 次、每次 50 伤害；结束时将对手顶飞，对手 5 秒内由高速逐渐减速，期间撞墙每次 -50 生命。",
         hud: "锁1s → 冲撞 → 3次50"
       },
       passive: {
@@ -369,9 +369,9 @@
       summary: "肉丸碰壁分裂；连续命中会打响指获得随机增益。",
       active: {
         name: "赵吊肉丸",
-        cooldown: 12,
-        short: "向前发射一颗 200 伤害的大肉丸（肉色圆球），碰壁一次后分裂成两个 100 伤害小肉丸，小肉丸不会单独发射。",
-        hud: "大肉丸 → 碰壁分裂"
+        cooldown: 13,
+        short: "向前发射一颗 200 伤害的大肉丸（肉色圆球），碰壁三次后分裂成两个 100 伤害小肉丸，分裂会刷新存在时间；小肉丸不会单独发射。",
+        hud: "大肉丸 → 碰壁3次分裂"
       },
       passive: {
         name: "打响指",
@@ -408,24 +408,24 @@
       id: "zhubi",
       name: "铸币",
       title: "赊大师",
-      role: "长枪 · 赌博",
+      role: "长枪 · 反制",
       color: "#d7c27a",
       light: "#fff3c3",
       dark: "#80651b",
       glow: "rgba(215, 194, 122, 0.22)",
       sprite: null,
-      summary: "远距离投枪、近距离横扫；被动随机以血量换冷却或反之。",
+      summary: "三步上篮肘飞对手；受击时有概率长矛反弹并进入林冲状态。",
       active: {
-        name: "上梁山去",
+        name: "三步上篮",
         cooldown: 13,
-        short: "长枪常态在身旁：远距离投出长枪（200 伤害，6.5 秒或命中后回手）；近距离向前扇形横扫 200。",
-        hud: "投枪 / 横扫"
+        short: "锁定对手 0.5 秒后分三次向前移动；期间碰到对手则肘飞并造成 200 伤害、附加 5 秒减速；三次都没碰到则抛出篮球🏀，200 伤害。",
+        hud: "三步上篮"
       },
       passive: {
-        name: "赊大师",
-        cooldown: 25,
-        short: "随机：主动 CD +3 换 +350 生命，或献祭 200 生命换 CD -5（生命<200 不触发）；仅本局有效，对局结束重置。",
-        hud: "随机赊账"
+        name: "上梁山去",
+        cooldown: 30,
+        short: "被投掷物或体术攻击时 40% 概率用长矛反弹，并进入「林冲」状态 6 秒：长枪在身旁，每 2 秒锁定对手并在 0.5 秒后冲过去长矛横斩 75 伤害；冷却 30 秒。",
+        hud: "林冲反弹 40%"
       }
     },
     {
@@ -502,6 +502,102 @@
         short: "受击后融合：投掷物伤害→豌豆替换为该投掷物（每个15伤害，保留效果）；体术伤害→替换为拳头弹体。开大后恢复豌豆；CD30秒。",
         hud: "受击融合 CD30s"
       }
+    },
+    {
+      id: "shaoye",
+      name: "少爷",
+      title: "我嗓门不大",
+      role: "光波 · 跳舞",
+      color: "#c39bff",
+      light: "#eeddff",
+      dark: "#5f3a9e",
+      glow: "rgba(195, 155, 255, 0.24)",
+      sprite: null,
+      summary: "放出慢速扩张的圆形光波；跳舞让附近对手大笑掉血。",
+      active: {
+        name: "我嗓门不大！",
+        cooldown: 13,
+        short: "少爷震动并放出圆形光波，光波缓慢向外扩张，持续 5 秒；对手碰到造成 150 伤害。",
+        hud: "圆形光波"
+      },
+      passive: {
+        name: "跳街舞",
+        cooldown: 35,
+        short: "自动跳舞 8 秒并停下；附近对手停下大笑，每 2 秒掉 75 血（大笑结束后不再减速）。",
+        hud: "跳舞 8s"
+      }
+    },
+    {
+      id: "jizhang",
+      name: "机长",
+      title: "丸子肉",
+      role: "投掷 · 领域",
+      color: "#ff8a5c",
+      light: "#ffd8c2",
+      dark: "#a63b12",
+      glow: "rgba(255, 138, 92, 0.24)",
+      sprite: null,
+      summary: "先扔丸子肉，六次后换成酸菜鱼；残血展开 KFC 领域投掷炸鸡。",
+      active: {
+        name: "丸子肉",
+        cooldown: 12,
+        short: "向前投出丸子肉，200 伤害；累计释放 6 次后替换为「酸菜鱼」：投出 🐟 150 伤害，并让对手减速 6 秒、技能 CD +1 秒。",
+        hud: "丸子肉 → 酸菜鱼"
+      },
+      passive: {
+        name: "KFC领域",
+        cooldown: 0,
+        short: "生命低于 500 时释放技能会展开黄色 KFC 领域 30 秒，每 2 秒投下 🍗；机长吃到回 75，对手吃到 -50 并累计，结束后按累计个数减速。此后每再损失 250 生命触发一次。",
+        hud: "KFC 领域"
+      }
+    },
+    {
+      id: "shitou",
+      name: "石头",
+      title: "大臭鞋",
+      role: "毒雾 · 召唤",
+      color: "#b9a37a",
+      light: "#f0e6c8",
+      dark: "#6b5832",
+      glow: "rgba(185, 163, 122, 0.24)",
+      sprite: null,
+      summary: "扔出留下毒雾的臭鞋；召唤偶买噶撕咬对手。",
+      active: {
+        name: "大臭鞋",
+        cooldown: 13,
+        short: "向前扔出拖鞋🩴，轨迹留下持续 1 秒的毒雾；命中造成 200 伤害、5 秒减速和中毒（每 2.5 秒 -25）。",
+        hud: "大臭鞋"
+      },
+      passive: {
+        name: "偶买噶凶猛",
+        cooldown: 35,
+        short: "在身旁召唤 🐶 偶买噶，5 秒缓冲后在周围游荡；靠近双方任一角色时冲上去撕咬，目标停止 5 秒并每秒 -50，结束后偶买噶退场。",
+        hud: "召唤偶买噶"
+      }
+    },
+    {
+      id: "chushi",
+      name: "厨师",
+      title: "篮球",
+      role: "投掷 · 吸收",
+      color: "#7fdca4",
+      light: "#d6ffe4",
+      dark: "#1f7a45",
+      glow: "rgba(127, 220, 164, 0.24)",
+      sprite: null,
+      summary: "投出会减速的篮球；吸收场上投掷物回血或强化下一次攻击。",
+      active: {
+        name: "篮球",
+        cooldown: 12,
+        short: "向前投出篮球🏀，200 伤害，飞行速度逐渐减慢但不停；命中时速度越高越可能让对手「腰间盘突出」（减速 6 秒、CD 略增）；释放时自身 40% 概率也中招。",
+        hud: "篮球"
+      },
+      passive: {
+        name: "不能浪费 / 三叉戟",
+        cooldown: 30,
+        short: "每 30 秒：若场上有存在超过 4 秒的投掷物，全部吸收并每个回复 100 生命；否则随机获得「回复 150 生命」或「下一次主动伤害 +50」。",
+        hud: "不能浪费 / 三叉戟"
+      }
     }
   ];
 
@@ -521,7 +617,7 @@
     active: {
       name: "出兵",
       cooldown: 8,
-      short: "召唤士兵 / 机枪兵 / 坦克，阶段越高兵种越强。",
+      short: "每次出兵按挑战者人数释放等量单位（1 人 1 个，最多 4 个）；召唤士兵 / 机枪兵 / 坦克，阶段越高兵种越强。",
       hud: "出兵"
     },
     passive: {
@@ -603,6 +699,18 @@
     }
   ];
   const MAP_MAP = new Map(MAPS.map((map) => [map.id, map]));
+  MAP_MAP.set("kfc", {
+    id: "kfc",
+    name: "KFC",
+    tag: "KFC",
+    desc: "疯狂星期四的黄色领域。",
+    fieldTop: "#f7c948",
+    fieldMid: "#e8a317",
+    fieldBottom: "#b87400",
+    grid: "rgba(90, 50, 0, 0.09)",
+    accent: "#fff3b0",
+    watermark: "KFC"
+  });
   const GALLERY_TYPES = {
     ranged: "投掷物类",
     melee: "体术"
@@ -625,7 +733,11 @@
     zhubi: "melee",
     manba: "melee",
     liangzi: "ranged",
-    supergun: "ranged"
+    supergun: "ranged",
+    shaoye: "ranged",
+    jizhang: "ranged",
+    shitou: "ranged",
+    chushi: "ranged"
   };
   const spriteImages = new Map();
   const spriteCanvases = new Map();
@@ -669,6 +781,11 @@
   const galleryDemoType = document.getElementById("galleryDemoType");
   const galleryDemoCaption = document.getElementById("galleryDemoCaption");
   const galleryStrip = document.getElementById("galleryStrip");
+  const menuTitleTip = document.getElementById("menuTitleTip");
+  const achievementList = document.getElementById("achievementList");
+  const achievementToast = document.getElementById("achievementToast");
+  const achievementToastName = document.getElementById("achievementToastName");
+  const achievementToastDesc = document.getElementById("achievementToastDesc");
   const multiSizeGroup = document.getElementById("multiSizeGroup");
   const redSlots = document.getElementById("redSlots");
   const blueSlots = document.getElementById("blueSlots");
@@ -843,6 +960,9 @@
     smokePools: [],
     soldiers: [],
     footballs: [],
+    lightWaves: [],
+    dogs: [],
+    chickens: [],
     straits: [],
     scheduledActions: [],
     particles: [],
@@ -857,6 +977,7 @@
     teams: { red: [], blue: [] },
     winnerTeam: null,
     endCuePlayed: false,
+    bossResultMusicPlayed: false,
     elapsed: 0,
     paused: false,
     over: false,
@@ -948,6 +1069,153 @@
     demoRaf: 0,
     demoCharacterId: null
   };
+  const ACHIEVEMENT_STORAGE_KEY = "g304-achievements-v1";
+  const GALLERY_VIEWED_KEY = "g304-gallery-viewed-v1";
+  const ACHIEVEMENTS = [
+    {
+      id: "first_open",
+      name: "开始吧，大乱斗！",
+      desc: "哇塞！你第一次打开了我的游戏！感谢你来玩！"
+    },
+    {
+      id: "match_done",
+      name: "胜负已分！",
+      desc: "完成任意一场对局。"
+    },
+    {
+      id: "legacy_done",
+      name: "返璞归真",
+      desc: "在旧版逻辑开启的情况下完成任意一场对局。"
+    },
+    {
+      id: "title_click",
+      name: "你知道吗……",
+      desc: "点击主界面的标题并与他互动。"
+    },
+    {
+      id: "gallery_all",
+      name: "开了！",
+      desc: "进入G304花名册并查看了每一名角色。"
+    }
+  ];
+  const ACHIEVEMENT_MAP = new Map(ACHIEVEMENTS.map((item) => [item.id, item]));
+  const achievementState = {
+    unlocked: loadAchievementUnlocks(),
+    viewed: loadGalleryViewed(),
+    toastTimer: 0
+  };
+
+  function loadAchievementUnlocks() {
+    try {
+      const raw = window.localStorage.getItem(ACHIEVEMENT_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveAchievementUnlocks() {
+    try {
+      window.localStorage.setItem(ACHIEVEMENT_STORAGE_KEY, JSON.stringify(achievementState.unlocked));
+    } catch (error) {
+      // ignore storage errors
+    }
+  }
+
+  function loadGalleryViewed() {
+    try {
+      const raw = window.localStorage.getItem(GALLERY_VIEWED_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(parsed) ? parsed.filter((id) => CHARACTER_MAP.has(id)) : []);
+    } catch (error) {
+      return new Set();
+    }
+  }
+
+  function saveGalleryViewed() {
+    try {
+      window.localStorage.setItem(GALLERY_VIEWED_KEY, JSON.stringify([...achievementState.viewed]));
+    } catch (error) {
+      // ignore storage errors
+    }
+  }
+
+  function formatAchievementTime(timestamp) {
+    const date = new Date(timestamp);
+    if (Number.isNaN(date.getTime())) {
+      return "";
+    }
+    const pad = (value) => String(value).padStart(2, "0");
+    return `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
+  function unlockAchievement(id) {
+    const achievement = ACHIEVEMENT_MAP.get(id);
+    if (!achievement || achievementState.unlocked[id]) {
+      return false;
+    }
+    achievementState.unlocked[id] = Date.now();
+    saveAchievementUnlocks();
+    if (activeScreen === "achievements") {
+      renderAchievements();
+    }
+    showAchievementToast(achievement);
+    playOneShot("开始.ogg", 0.9);
+    return true;
+  }
+
+  function showAchievementToast(achievement) {
+    if (!achievementToast) {
+      return;
+    }
+    achievementToastName.textContent = achievement.name;
+    achievementToastDesc.textContent = achievement.desc;
+    achievementToast.classList.add("is-visible");
+    window.clearTimeout(achievementState.toastTimer);
+    achievementState.toastTimer = window.setTimeout(() => {
+      achievementToast.classList.remove("is-visible");
+    }, 4200);
+  }
+
+  function renderAchievements() {
+    if (!achievementList) {
+      return;
+    }
+    achievementList.innerHTML = ACHIEVEMENTS.map((achievement) => {
+      const unlockedAt = achievementState.unlocked[achievement.id];
+      return `
+        <article class="achievement-row ${unlockedAt ? "is-unlocked" : ""}">
+          <div class="achievement-copy">
+            <b class="achievement-name">${escapeHtml(achievement.name)}</b>
+            <p class="achievement-desc">${escapeHtml(achievement.desc)}</p>
+          </div>
+          <div class="achievement-state">
+            <b>${unlockedAt ? "已解锁" : "未解锁"}</b>
+            <time>${unlockedAt ? formatAchievementTime(unlockedAt) : "达成条件后解锁"}</time>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function markGalleryViewed(id) {
+    if (!CHARACTER_MAP.has(id) || achievementState.viewed.has(id)) {
+      return;
+    }
+    achievementState.viewed.add(id);
+    saveGalleryViewed();
+    if (achievementState.viewed.size >= CHARACTERS.length) {
+      unlockAchievement("gallery_all");
+    }
+  }
+
+  function onMatchFinished() {
+    unlockAchievement("match_done");
+    if (settings.legacyProjectiles) {
+      unlockAchievement("legacy_done");
+    }
+  }
   const MULTI_DEFAULT_RED = ["jige", "rengzi", "liujin", "chougei"];
   const MULTI_DEFAULT_BLUE = ["chenjinguo", "xiaotou", "dingding", "darun"];
   const multiState = {
@@ -1038,6 +1306,7 @@
   let pendingMap = null;
   let galleryDrag = null;
   let suppressGalleryClick = false;
+  let gallerySwipe = null;
 
   let activeScreen = "intro";
   let lastFrame = performance.now();
@@ -1490,6 +1759,16 @@
     playBellChime();
   }
 
+  function playBossResultMusic() {
+    if (game.bossResultMusicPlayed) {
+      return;
+    }
+    game.bossResultMusicPlayed = true;
+    stopMusic(true);
+    audioCueState.end = "结算音乐.mp3";
+    playOneShot("结算音乐.mp3", 1);
+  }
+
   let lastFriendlyFireAt = 0;
   function playFriendlyFireSound() {
     const now = performance.now();
@@ -1776,9 +2055,10 @@
     }
     const build = (items) => items.map((character, index) => {
       const front = index === 0;
-      const x = index * 12;
-      const bottom = 40 + index * 2.6;
-      const size = Math.max(46, 112 - index * 8);
+      const step = items.length > 8 ? 9.2 : 12;
+      const x = index * step;
+      const bottom = 40 + index * 2.4;
+      const size = Math.max(42, 112 - index * (items.length > 8 ? 7 : 8));
       const src = character.sprite || character.portrait;
       const visual = src
         ? `<img class="intro-group-img" src="${src}" alt="${escapeHtml(character.name)}">`
@@ -2173,45 +2453,66 @@
 
   function openUpdateNotice() {
     openInfoModal("Update Notice", "更新公告", `
-      <p class="update-lead">v1.1版本已更新，欢迎大家前来游玩！</p>
+      <p class="update-lead">v1.2版本已更新，欢迎大家前来游玩！</p>
       <section>
         <h3>1. 新增内容</h3>
         <ul>
-          <li>新增 8 名角色：小孩、ZC、赵吊、鹿头、铸币、曼巴、良子、超级机枪射手，角色总数达到 18 名。</li>
-          <li>新增蒋王博士首领战：支持 1–4 人挑战，三阶段、斜向海峡、士兵 / 机枪兵 / 坦克 / 战舰、空投与三星评价。</li>
-          <li>新增商店、爬塔挑战、2v2 / 3v3 / 4v4 多人模式与火影单挑训练场。</li>
-          <li>新增图鉴主动 / 被动实战演示、角色图片入场与开场合影。</li>
-          <li>新增主界面 / 战斗 / BOSS BGM、开局语音与「开始」音效。</li>
-          <li>新增操场、食堂、厕所、教室等地图彩蛋与场景装饰。</li>
+          <li>新增 4 名角色：少爷、机长、石头、厨师，角色总数达到 22 名。</li>
+          <li>新增成就系统：主菜单「成就」，5 个成就；解锁时右侧弹窗并播放「开始」音效，记录永久保存在本机。</li>
+          <li>主界面大标题可点击，右侧会弹出小提示「你知道吗，其实设定上我是能互动的……」。</li>
+          <li>图鉴改版为「G304花名册」，副标题「群众毕至，神人咸集。」；左侧 401–422 角色长条，右侧显示原图鉴信息。</li>
+          <li>手机端花名册支持左右滑动上方立绘切换角色。</li>
+          <li>新增 Boss 战胜利过场：蒋王博士退回海峡、离场，随后白旗入场投降，并播放 Boss 战胜利音乐。</li>
         </ul>
       </section>
       <section>
         <h3>2. 角色调整</h3>
         <ul>
-          <li>鸡哥：地漏改为随机放置 / 投掷，味还中 50% 吸收。</li>
-          <li>扔子：跳绳自动触发，冷却 26 秒；钢丝球速度提升到 950。</li>
-          <li>丁丁：甲沟炎 15%，胃袋冲撞改为 25% 概率眩晕。</li>
-          <li>大润：米面中毒延长到 8 秒；学舌 CD 16 秒并改为立即释放对方技能；米面自疗只对自己的米面生效。</li>
-          <li>臭给：毒雾沿行进路线每 3.5 秒生成一团，每团存在 3.5 秒。</li>
-          <li>小孩：主动改为投掷匕首；大狙阶段停下锁定 2 秒后发射高速狙击子弹。</li>
-          <li>超级机枪射手：新增「元素融合」被动，受击后豌豆替换为对应投掷物或拳头弹体。</li>
-          <li>铸币：长枪放大到角色大小。</li>
-          <li>全体角色移速略微减慢，子弹速度提升，更容易命中。</li>
+          <li>鸡哥：地漏伤害改为 100，放置的地漏 8 秒后消失。</li>
+          <li>扔子：跳绳不再闪避技能，改为跳绳期间自身大幅加速。</li>
+          <li>老蒋：士兵无存在时间、上限 4 个，每个 30 血、每 5 秒发射 15 伤害子弹、替老蒋承担 15% 伤害；主动 CD 20 秒；被动「金圆券大放送」在生命低于 500 时消耗 20% 生命，立即 +3 士兵并回满全部士兵，CD 60 秒。</li>
+          <li>丁丁：主动 CD 15 秒；甲沟炎鞭腿从 125 起每次递减 25；触发后永久减速并每秒 -10 生命。</li>
+          <li>ZC：主动结束后顶飞对手，对手 5 秒内逐渐减速，撞墙 -50 生命。</li>
+          <li>赵吊：主动 CD 13 秒；肉丸碰壁 3 次后分裂，分裂体刷新存在时间。</li>
+          <li>铸币：重做主动「三步上篮」与被动「上梁山去」；林冲状态长矛横斩每次 75 伤害。</li>
+          <li>六斤：姥姥改为承担技能伤害的 30%，不再承担固定伤害；姥姥倒下后对手本局移速减慢。</li>
+          <li>开局所有角色改为随机方向移动，增强每局随机性。</li>
         </ul>
       </section>
       <section>
-        <h3>3. 游戏优化</h3>
+        <h3>3. Boss 战优化</h3>
         <ul>
-          <li>修复首领战场景变暗、切换阶段换 BGM / 变背景的问题。</li>
-          <li>修复退出对局后场地未重置、结算「再来一局 / 重新选人」错回 1v1 的问题。</li>
-          <li>修复米面给大润异常回血、子弹难以命中等战斗问题。</li>
-          <li>角色图片改为直接使用原图绘制，不再裁成圆形。</li>
-          <li>BOSS 血量与三星评价移到场地上方，首领战新增 3-2-1 开场倒计时与入场动画。</li>
+          <li>「出兵」按挑战者人数释放等量单位，人越多兵越多。</li>
+          <li>决堤技能改为从场地上方平滑灌入后生效。</li>
+          <li>「火烧长沙城」范围大幅扩大。</li>
+          <li>Boss 战胜利后播放过场与 Boss 胜利音乐，过场和音乐结束后才弹出结算。</li>
+          <li>Boss 战结算页面播放「结算音乐」；其他对局恢复「叮叮叮 + 战斗结束」音效。</li>
+          <li>过场期间隐藏 Boss 血条与 K.O. 遮罩，画面更干净。</li>
         </ul>
       </section>
       <section>
-        <h3>4. 作者的话</h3>
-        <p class="update-author">目前版本火影单挑不会继续优化，我也懒得删了还得耗 token，可以玩一玩其他模式！角色羁绊效果以及新角色、新 boss、全新技能会在下一次版本更新中追加！</p>
+        <h3>4. 游戏优化</h3>
+        <ul>
+          <li>新增成就页面与解锁弹窗，解锁后永久记录。</li>
+          <li>「G304花名册」重排为左侧角色长条 + 右侧图鉴信息，手机端滑动立绘换人。</li>
+          <li>Boss 战胜利过场与结算音乐分离，普通对局不再误播 Boss 结算音乐。</li>
+          <li>修复若干界面显示与音频播放问题。</li>
+        </ul>
+      </section>
+      <section>
+        <h3>5. 作者的话</h3>
+        <p class="update-author">感谢大家玩到 v1.2！这次更新了 4 名新角色、成就系统、花名册改版和 Boss 战胜利过场，后续还会继续补角色与技能，敬请期待。</p>
+      </section>
+      <section>
+        <h3><span class="version-tag">v1.1</span> · 上一版本</h3>
+        <ul>
+          <li>新增蒋王博士首领战（1–4 人、三阶段、士兵 / 机枪兵 / 坦克 / 战舰、三星评价）。</li>
+          <li>新增商店、爬塔挑战、2v2 / 3v3 / 4v4 多人模式与火影单挑训练场。</li>
+          <li>新增图鉴主动 / 被动实战演示、角色图片入场与开场合影。</li>
+          <li>新增主界面 / 战斗 / Boss BGM、开局语音与「开始」音效。</li>
+          <li>新增操场、食堂、厕所、教室等地图彩蛋与场景装饰。</li>
+          <li>角色与战斗优化：鸡哥、扔子、丁丁、大润、臭给、小孩、超级机枪射手、铸币等。</li>
+        </ul>
       </section>
       <section>
         <h3><span class="version-tag">v1.0</span> · 上一版本</h3>
@@ -2252,7 +2553,7 @@
           <li>基础主菜单、选人、自动对战和结算流程。</li>
         </ul>
       </section>
-      <p>当前版本：v1.1 · 上一版本：v1.0</p>
+      <p>当前版本：v1.2 · 上一版本：v1.1</p>
     `);
   }
 
@@ -2480,6 +2781,9 @@
       renderGallery();
     } else {
       stopGalleryDemo();
+    }
+    if (name === "achievements") {
+      renderAchievements();
     }
     if (name === "ninja") {
       lastFrame = performance.now();
@@ -3391,29 +3695,31 @@
       ? `被动「${character.passive.name}」`
       : `主动「${character.active.name}」`;
     galleryDemoCaption.textContent = `${demoLabel}演示 · 黑色小球血量 ∞ · 演示循环`;
-    galleryStrip.innerHTML = visible.map((item, itemIndex) => {
+    galleryStrip.innerHTML = visible.map((item) => {
       const itemType = galleryTypeOf(item);
       const thumbImage = item.portrait || item.sprite;
       const thumbVisual = thumbImage
         ? `<img class="gallery-thumb-img ${item.portrait ? "is-portrait-thumb" : ""}" src="${thumbImage}" alt="${escapeHtml(item.name)}">`
         : `<span class="character-ball gallery-thumb-ball" style="--ball: ${item.color}; --ball-light: ${item.light}; --ball-dark: ${item.dark}; --glow: ${item.glow};">${escapeHtml(characterBallLabel(item))}</span>`;
+      const rosterIndex = CHARACTERS.findIndex((entry) => entry.id === item.id);
+      const rosterNumber = String(401 + Math.max(0, rosterIndex));
       return `
         <button type="button" class="gallery-thumb ${item.id === character.id ? "is-active" : ""}" data-gallery-character="${item.id}" aria-label="${escapeHtml(item.name)} · ${GALLERY_TYPES[itemType]}">
-          <span class="gallery-thumb-index">${String(itemIndex + 1).padStart(2, "0")}</span>
+          <span class="gallery-thumb-index">${rosterNumber}</span>
+          <span class="gallery-thumb-name">${escapeHtml(item.name)}</span>
           <span class="gallery-thumb-visual">${thumbVisual}</span>
-          <b>${escapeHtml(item.name)}</b>
-          <small>${GALLERY_TYPES[itemType]}</small>
         </button>
       `;
     }).join("");
 
     if (activeScreen === "gallery") {
+      markGalleryViewed(character.id);
       startGalleryDemo(character);
       requestAnimationFrame(() => {
         const activeThumb = galleryStrip.querySelector(".gallery-thumb.is-active");
         if (activeThumb) {
-          const target = activeThumb.offsetLeft - (galleryStrip.clientWidth - activeThumb.offsetWidth) / 2;
-          galleryStrip.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+          const target = activeThumb.offsetTop - (galleryStrip.clientHeight - activeThumb.offsetHeight) / 2;
+          galleryStrip.scrollTo({ top: Math.max(0, target), behavior: "smooth" });
         }
       });
     }
@@ -3705,6 +4011,21 @@
       ctx.shadowColor = "#8dff9d";
       ctx.shadowBlur = 10;
       ctx.fill();
+    } else if (projectile.type === "slipper") {
+      ctx.font = '24px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🩴", 0, 0);
+    } else if (projectile.type === "basketball") {
+      ctx.font = '26px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🏀", 0, 0);
+    } else if (projectile.type === "fish") {
+      ctx.font = '26px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🐟", 0, 0);
     }
     ctx.restore();
   }
@@ -3911,6 +4232,25 @@
       if (p > 0 && p < 1) {
         projectiles.push({ type: "knife", x: lerp(baseX + 40, dummyX - 30, p), y: baseY - 8, rotation: p * 6 });
       }
+    } else if (character.id === "shaoye") {
+      stun = clamp((cycle - 0.4) / 0.5, 0, 1) * (cycle < 1.9 ? 1 : 0);
+      addRing(baseX, baseY, 0.3, "#c39bff");
+      addText(baseX, baseY - 82, 0.3, "跳街舞！");
+      addText(dummyX, dummyY - 62, 0.6, "哈哈笑");
+    } else if (character.id === "jizhang") {
+      addRing(baseX, baseY, 0.3, "#ffd166");
+      addText(baseX, baseY - 86, 0.3, "KFC 领域 🍗");
+    } else if (character.id === "shitou") {
+      ctx.save();
+      ctx.font = '26px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🐶", baseX - 44, baseY + 44);
+      ctx.restore();
+      addText(baseX, baseY - 82, 0.3, "偶买噶🐶");
+    } else if (character.id === "chushi") {
+      addRing(baseX, baseY, 0.3, "#7fdca4");
+      addText(baseX, baseY - 86, 0.3, "这也不能浪费！");
     }
 
     drawGalleryDemoDummy(ctx, dummyX, dummyY, stun, 0);
@@ -4190,6 +4530,50 @@
         addRing(dummyX - 24, dummyY, start + 0.45, "#8dff9d", 0.02);
         addHitText(dummyX + 8, dummyY, start + 0.45, "-10", 0.02);
       }
+    } else if (character.id === "shaoye") {
+      const p = clamp((cycle - 0.25) / 4.2, 0, 1);
+      if (p > 0 && p < 1) {
+        rings.push({ x: baseX, y: baseY, progress: p, color: "#c39bff" });
+        rings.push({ x: baseX, y: baseY, progress: clamp(p - 0.15, 0, 1), color: "#eeddff" });
+      }
+      addHitText(baseX, baseY - 82, 0.2, "我嗓门不大！");
+      addHitText(dummyX - 6, dummyY, 1.5, "-150");
+    } else if (character.id === "jizhang") {
+      const p = clamp((cycle - 0.24) / 0.55, 0, 1);
+      if (p > 0 && p < 1) {
+        projectiles.push({ type: "meatball", x: lerp(baseX + 44, dummyX - 34, p), y: baseY - 8, rotation: p * 4 });
+      }
+      addRing(dummyX - 28, dummyY, 0.8, "#ffd8c2");
+      addHitText(dummyX + 8, dummyY, 0.8, "-200");
+      addHitText(baseX, baseY - 80, 0.2, "丸子肉");
+    } else if (character.id === "shitou") {
+      const p = clamp((cycle - 0.24) / 0.6, 0, 1);
+      if (p > 0 && p < 1) {
+        projectiles.push({ type: "slipper", x: lerp(baseX + 44, dummyX - 34, p), y: baseY - 8, rotation: p * 6 });
+      }
+      for (let index = 1; index <= 3; index += 1) {
+        const q = clamp((cycle - 0.3 - index * 0.08) / 0.5, 0, 1);
+        if (q > 0 && q < 1) {
+          rings.push({
+            x: lerp(baseX + 44, dummyX - 34, Math.min(0.95, q + index * 0.08)),
+            y: baseY - 8,
+            progress: q,
+            color: "rgba(127, 232, 178, 0.6)"
+          });
+        }
+      }
+      addRing(dummyX - 28, dummyY, 0.86, "#c9b27a");
+      addHitText(dummyX + 8, dummyY, 0.86, "-200");
+      addHitText(baseX, baseY - 80, 0.2, "大臭鞋🩴");
+    } else if (character.id === "chushi") {
+      const p = clamp((cycle - 0.24) / 0.62, 0, 1);
+      if (p > 0 && p < 1) {
+        projectiles.push({ type: "basketball", x: lerp(baseX + 44, dummyX - 34, p), y: baseY - 8, rotation: p * 5 });
+      }
+      addRing(dummyX - 28, dummyY, 0.86, "#7fdca4");
+      addHitText(dummyX + 8, dummyY, 0.86, "-200");
+      addHitText(dummyX - 8, dummyY + 40, 1.1, "腰间盘突出", 0.2);
+      addHitText(baseX, baseY - 80, 0.2, "篮球🏀");
     }
 
     if (soldiers.length) {
@@ -4322,6 +4706,11 @@
     const cdFlat = Number.isFinite(options.cdFlat) ? options.cdFlat : 0;
     const maxHp = Number.isFinite(options.maxHp) ? options.maxHp : 1000;
     const skillCooldownMax = Math.max(0.5, character.active.cooldown * cooldownMul - cdFlat);
+    // 对局开始时所有角色以随机方向移动，增强随机性
+    const startSpeed = Math.hypot(start.vx, start.vy) || 250;
+    const startAngle = randomBetween(0, TAU);
+    const startVx = Math.cos(startAngle) * startSpeed;
+    const startVy = Math.sin(startAngle) * startSpeed;
     return {
       player,
       teamId,
@@ -4336,11 +4725,11 @@
       char: character,
       x: start.x,
       y: start.y,
-      vx: start.vx,
-      vy: start.vy,
-      baseVx: start.vx,
-      baseVy: start.vy,
-      facing: start.vx >= 0 ? 0 : Math.PI,
+      vx: startVx,
+      vy: startVy,
+      baseVx: startVx,
+      baseVy: startVy,
+      facing: Math.atan2(startVy, startVx),
       r: Number.isFinite(options.radius) ? options.radius : FIGHTER_RADIUS,
       hp: maxHp,
       maxHp,
@@ -4408,6 +4797,29 @@
       zcFlungTimer: 0,
       zcFlungSpeed: 0,
       zcFlungAngle: 0,
+      knockbackTimer: 0,
+      knockbackVx: 0,
+      knockbackVy: 0,
+      zhubiReflectCooldown: 0,
+      zhubiLinChongTimer: 0,
+      zhubiLinChongPulse: 0,
+      laughTimer: 0,
+      laughTick: 0,
+      laughTotal: 0,
+      dogBiteTimer: 0,
+      dogBiteTick: 0,
+      danceTimer: 0,
+      danceCooldown: 0,
+      shaoyeShakeTimer: 0,
+      jizhangCasts: 0,
+      kfcTimer: 0,
+      kfcHits: 0,
+      kfcThreshold: 300,
+      kfcTriggered: false,
+      kfcOriginalMap: null,
+      dogCooldown: 0,
+      chushiPassiveTimer: 30,
+      chushiBonus: 0,
       tripArmed: true,
       stunTimer: 0,
       freezeTimer: 0,
@@ -5216,6 +5628,14 @@
     game.fighters = [];
     game.boss = null;
     game.bossIntro = null;
+    if (game.bossVictory && game.bossVictory.music) {
+      try {
+        game.bossVictory.music.pause();
+      } catch (error) {
+        // ignore audio errors
+      }
+    }
+    game.bossVictory = null;
     if (game.mode === "tower") {
       const playerId = towerState.playerId || "jige";      const player = createFighter(playerId, 1, {
         team: "red",
@@ -5315,6 +5735,9 @@
     game.smokePools = [];
     game.soldiers = [];
     game.footballs = [];
+    game.lightWaves = [];
+    game.dogs = [];
+    game.chickens = [];
     game.straits = [];
     game.scheduledActions = [];
     game.particles = [];
@@ -5327,6 +5750,7 @@
     game.winner = null;
     game.winnerTeam = null;
     game.endCuePlayed = false;
+    game.bossResultMusicPlayed = false;
     game.resultTimer = 0;
     game.resultShown = false;
     game.timeLimitReached = false;
@@ -5369,6 +5793,14 @@
   function resetBattleField() {
     game.boss = null;
     game.bossIntro = null;
+    if (game.bossVictory && game.bossVictory.music) {
+      try {
+        game.bossVictory.music.pause();
+      } catch (error) {
+        // ignore audio errors
+      }
+    }
+    game.bossVictory = null;
     game.bossPhase = 1;
     game.projectiles = [];
     game.drains = [];
@@ -5376,7 +5808,13 @@
     game.smokePools = [];
     game.soldiers = [];
     game.footballs = [];
+    game.lightWaves = [];
+    game.dogs = [];
+    game.chickens = [];
     game.straits = [];
+    if (game.map && game.map.id === "kfc") {
+      game.map = MAP_MAP.get("classic");
+    }
     game.particles = [];
     game.shockwaves = [];
     game.floatingTexts = [];
@@ -5514,11 +5952,11 @@
         }
         return "开大：每2秒+75 / 3.5秒💧";
       case "dingding":
-        return fighter.dingdingTriggered ? "甲沟炎已触发" : "甲沟炎 15% · 需肉身相撞";
+        return fighter.dingdingTriggered ? "甲沟炎已触发 · 减速 + 每秒-10" : "甲沟炎 15% · 需肉身相撞";
       case "laojiang": {
         const count = game.soldiers.filter((soldier) => soldier.owner === fighter && soldier.hp > 0).length;
-        const strait = fighter.straitTriggered ? " · 海峡已展开" : "";
-        return `士兵 ${count}/2${strait}`;
+        const coupon = Math.ceil(fighter.goldCouponCooldown || 0);
+        return `士兵 ${count} 个 · 金圆券${coupon > 0 ? ` ${coupon}s` : " 就绪"}`;
       }
       case "darun":
         if (fighter.copiedCharacterId) {
@@ -5544,6 +5982,13 @@
           return `烟雾中 ${fighter.smokeTimer.toFixed(1)}s`;
         }
         return `烟雾冷却 ${Math.ceil(Math.max(0, fighter.smokeCooldown))}s`;
+      case "zhubi":
+        if (fighter.zhubiLinChongTimer > 0) {
+          return `林冲 ${fighter.zhubiLinChongTimer.toFixed(1)}s`;
+        }
+        return fighter.zhubiReflectCooldown > 0
+          ? `反弹CD ${Math.ceil(fighter.zhubiReflectCooldown)}s`
+          : "林冲反弹就绪";
       default:
         return "被动";
     }
@@ -5812,28 +6257,29 @@
       && !fighter.dash
       && !fighter.whip
       && fighter.stunTimer <= 0
-      && fighter.silenceTimer <= 0;
+      && fighter.silenceTimer <= 0
+      && fighter.laughTimer <= 0
+      && fighter.dogBiteTimer <= 0;
   }
 
   function addStatusText(fighter, text, color) {
     addFloatingText(fighter.x, fighter.y - 68, text, color || "#ffffff", 18, 1.0);
   }
 
-  function placeSoldier(fighter) {
+  function placeSoldier(fighter, silent = false) {
     if (game.over || fighter.hp <= 0) {
       return;
     }
     const current = game.soldiers.filter((soldier) => soldier.hp > 0 && soldier.owner === fighter);
-    if (current.length >= 2) {
-      current.slice(0, 1).forEach((soldier) => {
-        soldier.hp = 0;
-        addFloatingText(soldier.x, soldier.y - 32, "士兵销毁", "#8fc8ff", 14, 0.9);
-      });
-      game.soldiers = game.soldiers.filter((soldier) => soldier.hp > 0);
+    if (current.length >= 4) {
+      const oldest = current[0];
+      oldest.hp = 0;
+      addFloatingText(oldest.x, oldest.y - 32, "士兵销毁", "#8fc8ff", 14, 0.9);
     }
-    const side = current.length % 2 === 0 ? -1 : 1;
-    const soldierX = clamp(fighter.x + side * 36, FIELD.left + 24, FIELD.right - 24);
-    const soldierY = clamp(fighter.y, FIELD.top + 24, FIELD.bottom - 24);
+    const angle = current.length * 2.399963;
+    const radius = 52 + (current.length % 3) * 12;
+    const soldierX = clamp(fighter.x + Math.cos(angle) * radius, FIELD.left + 24, FIELD.right - 24);
+    const soldierY = clamp(fighter.y + Math.sin(angle) * radius, FIELD.top + 24, FIELD.bottom - 24);
     game.soldiers.push({
       kind: "follower",
       id: `soldier-${Math.random().toString(36).slice(2, 9)}`,
@@ -5841,17 +6287,18 @@
       x: soldierX,
       y: soldierY,
       r: 22,
-      hp: 100,
-      maxHp: 100,
-      fireTimer: 8,
-      shotsLeft: 3,
-      side,
-      expireTimer: 999,
+      hp: 30,
+      maxHp: 30,
+      fireTimer: 5,
+      angle,
+      radius,
       activeId: fighter.currentActiveId || "laojiang",
       color: "#9bd9ff"
     });
-    addFloatingText(soldierX, soldierY - 54, "士兵🥶", "#bde8ff", 19, 1.0);
-    addShockwave(soldierX, soldierY, "#8fd0ff", 58, 2);
+    if (!silent) {
+      addFloatingText(soldierX, soldierY - 54, "士兵🥶", "#bde8ff", 19, 1.0);
+      addShockwave(soldierX, soldierY, "#8fd0ff", 58, 2);
+    }
   }
 
   function findFootball(fighter) {
@@ -5957,6 +6404,7 @@
       canHitOwner: Boolean(options.canHitOwner),
       selfHeal: Boolean(options.selfHeal),
       exactSpeed: Boolean(options.exactSpeed),
+      decaySpeed: Boolean(options.decaySpeed),
       decayDamage: Boolean(options.decayDamage),
       splitOnBounce: Boolean(options.splitOnBounce),
       life: options.life,
@@ -5993,6 +6441,7 @@
       radius,
       damage: options.damage || 0,
       baseDamage: options.decayDamage ? 500 : (options.damage || 0),
+      decaySpeed: Boolean(options.decaySpeed),
       decayDamage: Boolean(options.decayDamage),
       splitOnBounce: Boolean(options.splitOnBounce),
       bounces: 0,
@@ -6197,6 +6646,18 @@
       case "supergun":
         castSupergunSkill(fighter);
         break;
+      case "shaoye":
+        castShaoyeSkill(fighter);
+        break;
+      case "jizhang":
+        castJizhangSkill(fighter);
+        break;
+      case "shitou":
+        castShitouSkill(fighter);
+        break;
+      case "chushi":
+        castChushiSkill(fighter);
+        break;
       case "boss_jiang":
         castBossJiangSkill(fighter);
         break;
@@ -6215,7 +6676,7 @@
   function castJigeSkill(fighter) {
     const bonus = fighter.drainBuff;
     fighter.drainBuff = 0;
-    const damage = 200 + bonus;
+    const damage = 100 + bonus;
     for (let index = 0; index < 2; index += 1) {
       scheduleAction(index * 0.35, () => {
         if (game.over || fighter.hp <= 0) {
@@ -6228,6 +6689,7 @@
             x: clamp(fighter.x + randomBetween(-36, 36), FIELD.left + 18, FIELD.right - 18),
             y: clamp(fighter.y + randomBetween(-30, 30), FIELD.top + 18, FIELD.bottom - 18),
             radius: 26,
+            life: 8,
             hitCooldowns: {}
           });
           addFloatingText(fighter.x, fighter.y - 74, "地漏放置", fighter.char.light, 18, 1.0);
@@ -6505,6 +6967,7 @@
         speed: projectile.speed,
         damage: 100,
         radius: 14,
+        life: PROJECTILE_LIFETIME,
         fromActive: true,
         skill: "赵吊肉丸",
         activeId: projectile.activeId || "zhaodiao"
@@ -6523,26 +6986,121 @@
     if (!target) {
       return;
     }
-    const distance = Math.hypot(target.x - fighter.x, target.y - fighter.y);
-    if (distance > 200) {
-      // 远程：投出长枪，6.5 秒或命中后回手
-      fighter.spearOut = true;
-      fighter.spearReturnTimer = 6.5;
-      fireProjectileAt(fighter, "zhubi", target, {
-        damage: 200,
-        radius: 14,
+    fighter.dash = {
+      kind: "zhubiStep",
+      phase: "lock",
+      timer: 0.5,
+      target,
+      step: 0,
+      stepTimer: 0,
+      stepStartX: fighter.x,
+      stepStartY: fighter.y,
+      stepEndX: fighter.x,
+      stepEndY: fighter.y,
+      stepDxX: 0,
+      stepDxY: 0,
+      hit: false
+    };
+    fighter.vx = 0;
+    fighter.vy = 0;
+    fighter.facing = Math.atan2(target.y - fighter.y, target.x - fighter.x);
+    addFloatingText(target.x, target.y - 76, "三步上篮·锁定", fighter.char.color, 17, 0.9);
+  }
+
+  function finishZhubiStep(fighter, dash, throwBall) {
+    fighter.dash = null;
+    fighter.vx = fighter.baseVx;
+    fighter.vy = fighter.baseVy;
+    if (!throwBall) {
+      return;
+    }
+    const target = (dash && dash.target && dash.target.hp > 0)
+      ? dash.target
+      : (primaryTargetFor(fighter) || enemyOf(fighter));
+    if (!target) {
+      return;
+    }
+    fireProjectileAt(fighter, "basketball", target, {
+      damage: 200,
+      radius: 18,
+      fromActive: true,
+      skill: "三步上篮"
+    });
+    addFloatingText(fighter.x, fighter.y - 80, "🏀 上篮！", "#ffe39a", 18, 1.0);
+    addShockwave(fighter.x, fighter.y, fighter.char.color, 70, 2);
+  }
+
+  function updateZhubiStep(fighter, delta) {
+    const dash = fighter.dash;
+    if (!dash) {
+      return;
+    }
+    const target = dash.target;
+    if (dash.phase === "lock") {
+      fighter.vx = 0;
+      fighter.vy = 0;
+      if (target && target.hp > 0) {
+        fighter.facing = Math.atan2(target.y - fighter.y, target.x - fighter.x);
+      }
+      dash.timer -= delta;
+      if (dash.timer <= 0) {
+        dash.phase = "step";
+        dash.step = 0;
+        dash.stepTimer = 0;
+        const aimX = target && target.hp > 0 ? target.x : fighter.x + Math.cos(fighter.facing) * 160;
+        const aimY = target && target.hp > 0 ? target.y : fighter.y + Math.sin(fighter.facing) * 160;
+        dash.stepDxX = (aimX - fighter.x) / 3;
+        dash.stepDxY = (aimY - fighter.y) / 3;
+        dash.stepStartX = fighter.x;
+        dash.stepStartY = fighter.y;
+        dash.stepEndX = fighter.x + dash.stepDxX;
+        dash.stepEndY = fighter.y + dash.stepDxY;
+        addShockwave(fighter.x, fighter.y, fighter.char.color, 54, 1.8);
+      }
+      return;
+    }
+    if (!target || target.hp <= 0) {
+      finishZhubiStep(fighter, dash, true);
+      return;
+    }
+    dash.stepTimer += delta;
+    const stepDuration = 0.2;
+    const progress = clamp(dash.stepTimer / stepDuration, 0, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    fighter.x = lerp(dash.stepStartX, dash.stepEndX, eased);
+    fighter.y = lerp(dash.stepStartY, dash.stepEndY, eased);
+    fighter.facing = Math.atan2(target.y - fighter.y, target.x - fighter.x);
+    if (Math.hypot(fighter.x - target.x, fighter.y - target.y) < fighter.r + target.r + 10) {
+      dash.hit = true;
+      dealSkillDamage(target, 200, {
+        kind: "melee",
+        source: fighter,
+        skill: "三步上篮",
         fromActive: true,
-        skill: "上梁山去",
-        onHit: (hitTarget) => {
-          if (hitTarget && hitTarget.char) {
-            fighter.spearOut = false;
-            fighter.spearReturnTimer = 0;
-            addFloatingText(fighter.x, fighter.y - 84, "长枪回归", fighter.char.light, 16, 1.0);
-          }
-        }
+        activeId: "zhubi",
+        deferVictory: true
       });
-    } else {
-      fanSweepZhubi(fighter);
+      const away = Math.atan2(target.y - fighter.y, target.x - fighter.x);
+      applyKnockback(target, away, 900, 0.45);
+      target.slowTimer = Math.max(target.slowTimer, 5);
+      target.slowFactor = Math.min(target.slowFactor, 0.6);
+      addFloatingText(target.x, target.y - 84, "肘飞！-200", "#fff3c3", 20, 1.1);
+      addShockwave(target.x, target.y, fighter.char.color, 90, 2.2);
+      checkVictory();
+      fighter.dash = null;
+      return;
+    }
+    if (dash.stepTimer >= stepDuration) {
+      dash.step += 1;
+      dash.stepTimer = 0;
+      if (dash.step >= 3) {
+        finishZhubiStep(fighter, dash, true);
+        return;
+      }
+      dash.stepStartX = fighter.x;
+      dash.stepStartY = fighter.y;
+      dash.stepEndX = fighter.x + dash.stepDxX;
+      dash.stepEndY = fighter.y + dash.stepDxY;
     }
   }
 
@@ -6623,6 +7181,9 @@
       case "zhaodiao": return "zhaodiaoSmall";
       case "laojiang": return "soldierBullet";
       case "zhubi": return "zhubi";
+      case "jizhang": return "meatball";
+      case "shitou": return "slipper";
+      case "chushi": return "basketball";
       default: return "orb";
     }
   }
@@ -6711,6 +7272,186 @@
       addShockwave(fighter.x, fighter.y, fighter.char.color, 120, 3);
     } else {
       fighter.supergunStack = Math.min(0.5, fighter.supergunStack + 0.02);
+    }
+  }
+
+  function playLaughSound() {
+    const ctx = getCountdownBoostContext();
+    if (!ctx) {
+      return;
+    }
+    const start = ctx.currentTime + 0.02;
+    [520, 470, 520, 470, 430].forEach((frequency, index) => {
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+      oscillator.type = "square";
+      oscillator.frequency.setValueAtTime(frequency, start + index * 0.09);
+      gain.gain.setValueAtTime(0.0001, start + index * 0.09);
+      gain.gain.linearRampToValueAtTime(0.07 * sfxMaster(), start + index * 0.09 + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + index * 0.09 + 0.09);
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.start(start + index * 0.09);
+      oscillator.stop(start + index * 0.09 + 0.11);
+    });
+  }
+
+  function startLaugh(target, duration, source) {
+    if (!target || !target.char || target.hp <= 0) {
+      return;
+    }
+    target.laughTimer = duration;
+    target.laughTotal = duration;
+    target.laughTick = 2;
+    target.laughSource = source || null;
+    target.vx = 0;
+    target.vy = 0;
+    addFloatingText(target.x, target.y - 84, "哈哈哈哈哈！", "#ffe066", 22, 1.3);
+    addShockwave(target.x, target.y, "#ffe066", 72, 2);
+    playLaughSound();
+  }
+
+  function applyHerniatedDisk(target) {
+    if (!target || !target.char || target.hp <= 0) {
+      return;
+    }
+    target.slowTimer = Math.max(target.slowTimer, 6);
+    target.slowFactor = Math.min(target.slowFactor, 0.65);
+    target.skillCooldown += 1;
+  }
+
+  function startKfcField(fighter) {
+    if (!fighter || game.over || fighter.hp <= 0 || fighter.kfcTriggered) {
+      return;
+    }
+    fighter.kfcTriggered = true;
+    fighter.kfcHits = 0;
+    fighter.kfcChickenTimer = 0;
+    fighter.kfcOriginalMap = game.map;
+    game.map = MAP_MAP.get("kfc") || game.map;
+    game.chickens = [];
+    if (mapReadout) {
+      mapReadout.textContent = "KFC";
+    }
+    if (battleScreen) {
+      battleScreen.style.setProperty("--map-accent", (game.map && game.map.accent) || "#ffef9f");
+    }
+    addFloatingText(fighter.x, fighter.y - 100, "KFC领域展开！", "#ffe066", 24, 1.4);
+    addShockwave(fighter.x, fighter.y, "#ffd166", 150, 3);
+  }
+
+  function castShaoyeSkill(fighter) {
+    game.lightWaves.push({
+      owner: fighter,
+      x: fighter.x,
+      y: fighter.y,
+      radius: 24,
+      speed: 55,
+      life: 5,
+      maxLife: 5,
+      hit: new Set()
+    });
+    fighter.shaoyeShakeTimer = 2;
+    fighter.shaoyeShakeX = fighter.x;
+    fighter.shaoyeShakeY = fighter.y;
+    fighter.vx = 0;
+    fighter.vy = 0;
+    addFloatingText(fighter.x, fighter.y - 86, "我嗓门不大！", fighter.char.light, 22, 1.2);
+    addFloatingText(fighter.x, fighter.y - 64, "嗡嗡嗡…", "#eeddff", 15, 1.0);
+    addShockwave(fighter.x, fighter.y, fighter.char.color, 60, 1.6);
+  }
+
+  function castJizhangSkill(fighter) {
+    const target = primaryTargetFor(fighter);
+    if (!target) {
+      return;
+    }
+    if ((fighter.jizhangCasts || 0) < 6) {
+      fighter.jizhangCasts = (fighter.jizhangCasts || 0) + 1;
+      fireProjectileAt(fighter, "meatball", target, {
+        damage: 200,
+        radius: 28,
+        fromActive: true,
+        skill: "丸子肉",
+        activeId: "jizhang"
+      });
+      addFloatingText(fighter.x, fighter.y - 80, `丸子肉 ${fighter.jizhangCasts}/6`, "#ffd8c2", 16, 0.9);
+    } else {
+      fireProjectileAt(fighter, "fish", target, {
+        damage: 150,
+        radius: 24,
+        fromActive: true,
+        skill: "酸菜鱼",
+        activeId: "jizhang",
+        onHit: (hitTarget) => {
+          if (!hitTarget || !hitTarget.char) {
+            return;
+          }
+          hitTarget.slowTimer = Math.max(hitTarget.slowTimer, 6);
+          hitTarget.slowFactor = Math.min(hitTarget.slowFactor, 0.65);
+          hitTarget.skillCooldown += 1;
+        }
+      });
+      addFloatingText(fighter.x, fighter.y - 80, "酸菜鱼🐟", "#ffd8c2", 16, 0.9);
+    }
+    if (!fighter.kfcTriggered && fighter.hp < 300) {
+      startKfcField(fighter);
+    }
+  }
+
+  function castShitouSkill(fighter) {
+    const target = primaryTargetFor(fighter);
+    if (!target) {
+      return;
+    }
+    fireProjectileAt(fighter, "slipper", target, {
+      damage: 200,
+      radius: 18,
+      fromActive: true,
+      skill: "大臭鞋",
+      activeId: "shitou",
+      onHit: (hitTarget) => {
+        if (!hitTarget || !hitTarget.char) {
+          return;
+        }
+        hitTarget.slowTimer = Math.max(hitTarget.slowTimer, 5);
+        hitTarget.slowFactor = Math.min(hitTarget.slowFactor, 0.65);
+        applyPoison(hitTarget, fighter, 5);
+      }
+    });
+    addFloatingText(fighter.x, fighter.y - 80, "大臭鞋🩴", fighter.char.light, 16, 0.9);
+  }
+
+  function castChushiSkill(fighter) {
+    const target = primaryTargetFor(fighter);
+    if (!target) {
+      return;
+    }
+    const bonus = fighter.chushiBonus || 0;
+    fighter.chushiBonus = 0;
+    let shot = null;
+    shot = fireProjectileAt(fighter, "basketball", target, {
+      damage: 200 + bonus,
+      radius: 28,
+      fromActive: true,
+      skill: "篮球",
+      activeId: "chushi",
+      decaySpeed: true,
+      onHit: (hitTarget) => {
+        if (!hitTarget || !hitTarget.char) {
+          return;
+        }
+        const speed = shot ? Math.hypot(shot.vx, shot.vy) : 0;
+        const chance = clamp(speed / 950, 0.12, 0.85);
+        if (Math.random() < chance) {
+          applyHerniatedDisk(hitTarget);
+          addFloatingText(hitTarget.x, hitTarget.y - 78, "腰间盘突出！", "#ffd166", 18, 1.1);
+        }
+      }
+    });
+    if (Math.random() < 0.4) {
+      applyHerniatedDisk(fighter);
+      addFloatingText(fighter.x, fighter.y - 90, "腰间盘突出！", "#ffd166", 18, 1.1);
     }
   }
 
@@ -6845,17 +7586,26 @@
     if (!boss || boss.defeated) {
       return;
     }
+    const soldierCount = Math.max(1, boss.playerCount || 1);
     if (boss.phase === 1) {
-      spawnBossUnit("soldier");
+      for (let index = 0; index < soldierCount; index += 1) {
+        spawnBossUnit("soldier");
+      }
     } else if (boss.phase === 2) {
       const roll = Math.random();
-      spawnBossUnit(roll < 0.4 ? "soldier" : roll < 0.75 ? "machinegun" : "tank");
+      const kind = roll < 0.4 ? "soldier" : roll < 0.75 ? "machinegun" : "tank";
+      for (let index = 0; index < soldierCount; index += 1) {
+        spawnBossUnit(kind);
+      }
     } else {
       if (!boss.warship) {
         spawnBossWarship();
       }
       const roll = Math.random();
-      spawnBossUnit(roll < 0.4 ? "soldier" : roll < 0.7 ? "machinegun" : "tank");
+      const kind = roll < 0.4 ? "soldier" : roll < 0.7 ? "machinegun" : "tank";
+      for (let index = 0; index < soldierCount; index += 1) {
+        spawnBossUnit(kind);
+      }
       boss.phase3Summons += 1;
     }
     boss.castCount += 1;
@@ -6894,7 +7644,9 @@
       kind: "water",
       x: randomBetween(FIELD.left + 90, FIELD.left + (FIELD.right - FIELD.left) * 0.52),
       width: 90,
-      timer: 2.2,
+      timer: 2.4,
+      entry: 0,
+      entryDuration: 0.9,
       hit: new Set()
     });
     addFloatingText(WORLD.width / 2, FIELD.top + 40, "花园口决堤！", "#9ce7ff", 22, 1.4);
@@ -6916,7 +7668,7 @@
           kind: "fire",
           x: hitTarget ? hitTarget.x : target.x,
           y: hitTarget ? hitTarget.y : target.y,
-          radius: 78,
+          radius: 150,
           timer: 6,
           hit: new Set()
         });
@@ -6997,6 +7749,13 @@
     for (const hazard of boss.hazards) {
       hazard.timer -= delta;
       if (hazard.kind === "water") {
+        if (hazard.entry === undefined) {
+          hazard.entry = 1;
+        }
+        hazard.entry = Math.min(1, hazard.entry + delta / (hazard.entryDuration || 0.9));
+        if (hazard.entry < 1) {
+          continue;
+        }
         for (const fighter of teamFighters("red")) {
           if (fighter.hp <= 0 || hazard.hit.has(fighter)) {
             continue;
@@ -7027,6 +7786,173 @@
       }
     }
     boss.hazards = boss.hazards.filter((h) => h.timer > 0);
+  }
+
+  function startBossVictoryCutscene() {
+    const boss = game.boss;
+    if (!boss || !boss.fighter) {
+      return;
+    }
+    game.resultTimer = 9999;
+    const fighter = boss.fighter;
+    boss.defeated = true;
+    fighter.hp = Math.max(1, fighter.hp);
+    fighter.vx = 0;
+    fighter.vy = 0;
+    fighter.dash = null;
+    const retreat = bossStraitPoint(0.5, -150);
+    const retreatX = clamp(retreat.x, FIELD.left + 60, FIELD.right - 60);
+    const retreatY = clamp(retreat.y, FIELD.top + 60, FIELD.bottom - 60);
+    game.bossVictory = {
+      active: true,
+      stage: "retreat",
+      timer: 0,
+      elapsed: 0,
+      startX: fighter.x,
+      startY: fighter.y,
+      retreatX,
+      retreatY,
+      exitStartX: retreatX,
+      exitStartY: retreatY,
+      flagX: FIELD.right + 90,
+      flagY: retreatY,
+      music: null,
+      musicDone: false
+    };
+    boss.units = [];
+    boss.warship = null;
+    boss.hazards = [];
+    game.projectiles = [];
+    game.drains = [];
+    game.straits = [];
+    game.airdrops = [];
+    game.smokePools = [];
+    game.chickens = [];
+    game.dogs = [];
+    game.lightWaves = [];
+    addFloatingText(fighter.x, fighter.y - 110, "蒋王博士退回海峡对岸……", "#ffe3a1", 20, 1.5);
+    addShockwave(fighter.x, fighter.y, "#ffcf66", 140, 2.5);
+    if (bossHud) {
+      bossHud.hidden = true;
+    }
+    stopMusic(true);
+    const victoryAudio = playOneShot(BOSS_VICTORY_AUDIO, 1);
+    game.bossVictory.music = victoryAudio;
+    if (victoryAudio) {
+      victoryAudio.addEventListener("ended", () => {
+        if (game.bossVictory) {
+          game.bossVictory.musicDone = true;
+        }
+      });
+      victoryAudio.addEventListener("error", () => {
+        if (game.bossVictory) {
+          game.bossVictory.musicDone = true;
+        }
+      });
+    }
+  }
+
+  function updateBossVictoryCutscene(delta) {
+    const cut = game.bossVictory;
+    if (!cut || !cut.active) {
+      return;
+    }
+    const boss = game.boss;
+    const fighter = boss ? boss.fighter : null;
+    cut.elapsed += delta;
+    cut.timer += delta;
+    if (cut.stage === "retreat" && fighter) {
+      const progress = clamp(cut.timer / 1.3, 0, 1);
+      const eased = progress < 0.5
+        ? 2 * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+      fighter.x = lerp(cut.startX, cut.retreatX, eased);
+      fighter.y = lerp(cut.startY, cut.retreatY, eased);
+      fighter.facing = 0;
+      if (progress >= 1) {
+        cut.stage = "exit";
+        cut.timer = 0;
+        cut.exitStartX = fighter.x;
+        cut.exitStartY = fighter.y;
+      }
+    } else if (cut.stage === "exit" && fighter) {
+      const progress = clamp(cut.timer / 1.6, 0, 1);
+      fighter.x = lerp(cut.exitStartX, FIELD.right + 240, progress * progress);
+      fighter.y = cut.exitStartY;
+      fighter.facing = 0;
+      if (progress >= 1) {
+        cut.stage = "flag";
+        cut.timer = 0;
+      }
+    } else if (cut.stage === "flag") {
+      const progress = clamp(cut.timer / 2.0, 0, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      cut.flagX = lerp(FIELD.right + 90, FIELD.right - 200, eased);
+      cut.flagY = cut.retreatY;
+      if (progress >= 1) {
+        cut.stage = "hold";
+        cut.timer = 0;
+      }
+    } else if (cut.stage === "hold") {
+      cut.flagX = FIELD.right - 200;
+      if (cut.timer >= 1.2 && (cut.musicDone || cut.elapsed >= 15)) {
+        finishBossVictoryCutscene();
+        return;
+      }
+    }
+    if (cut.active && cut.elapsed >= 20) {
+      finishBossVictoryCutscene();
+    }
+  }
+
+  function finishBossVictoryCutscene() {
+    const cut = game.bossVictory;
+    if (!cut || !cut.active) {
+      return;
+    }
+    cut.active = false;
+    cut.stage = "done";
+    if (cut.music) {
+      try {
+        cut.music.pause();
+      } catch (error) {
+        // ignore audio errors
+      }
+    }
+    game.resultTimer = 0;
+  }
+
+  function drawBossVictoryFlag() {
+    const cut = game.bossVictory;
+    if (!cut || !cut.active || cut.stage === "retreat" || cut.stage === "exit") {
+      return;
+    }
+    const x = cut.flagX;
+    const y = cut.flagY;
+    const wave = Math.sin(game.elapsed * 4) * 5;
+    ctx.save();
+    ctx.strokeStyle = "#f2f2f2";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(x, y + 46);
+    ctx.lineTo(x, y - 72);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x, y - 72);
+    ctx.quadraticCurveTo(x + 32, y - 80 + wave, x + 68, y - 64);
+    ctx.lineTo(x + 68, y - 32);
+    ctx.quadraticCurveTo(x + 32, y - 44 + wave, x, y - 36);
+    ctx.closePath();
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(20, 40, 60, 0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.font = `800 13px ${FONT}`;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText("投降", x + 34, y + 58);
+    ctx.restore();
   }
 
   function updateBoss(delta) {
@@ -7275,11 +8201,27 @@
     for (const hazard of boss.hazards) {
       ctx.save();
       if (hazard.kind === "water") {
+        const progress = clamp(hazard.entry === undefined ? 1 : hazard.entry, 0, 1);
+        const waterBottom = FIELD.top + (FIELD.bottom - FIELD.top) * progress;
         ctx.fillStyle = "rgba(80, 190, 255, 0.4)";
-        ctx.fillRect(hazard.x - hazard.width / 2, FIELD.top, hazard.width, FIELD.bottom - FIELD.top);
+        ctx.fillRect(hazard.x - hazard.width / 2, FIELD.top, hazard.width, waterBottom - FIELD.top);
         ctx.strokeStyle = "rgba(190, 235, 255, 0.6)";
         ctx.lineWidth = 2;
-        ctx.strokeRect(hazard.x - hazard.width / 2, FIELD.top, hazard.width, FIELD.bottom - FIELD.top);
+        ctx.strokeRect(hazard.x - hazard.width / 2, FIELD.top, hazard.width, waterBottom - FIELD.top);
+        if (progress < 1) {
+          ctx.beginPath();
+          for (let px = hazard.x - hazard.width / 2; px <= hazard.x + hazard.width / 2; px += 8) {
+            const waveY = waterBottom + Math.sin(px * 0.09 + game.elapsed * 9) * 6;
+            if (px === hazard.x - hazard.width / 2) {
+              ctx.moveTo(px, waveY);
+            } else {
+              ctx.lineTo(px, waveY);
+            }
+          }
+          ctx.strokeStyle = "rgba(210, 245, 255, 0.9)";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        }
       } else {
         ctx.beginPath();
         ctx.arc(hazard.x, hazard.y, hazard.radius, 0, TAU);
@@ -7292,8 +8234,8 @@
       ctx.restore();
     }
 
-    // 白旗
-    if (boss.defeated) {
+    // 白旗（胜利过场中改由独立白旗入场）
+    if (boss.defeated && !(game.bossVictory && game.bossVictory.active)) {
       ctx.save();
       ctx.strokeStyle = "#e8e8e8";
       ctx.lineWidth = 3;
@@ -7364,6 +8306,16 @@
     });
     addFloatingText(fighter.x, fighter.y - 70, "🍟 番茄酱薯条", "#ffe39a", 18, 1.0);
     return true;
+  }
+
+  function applyKnockback(fighter, angle, speed = 900, duration = 0.45) {
+    if (!fighter || fighter.hp <= 0) {
+      return;
+    }
+    fighter.knockbackTimer = duration;
+    fighter.knockbackVx = Math.cos(angle) * speed;
+    fighter.knockbackVy = Math.sin(angle) * speed;
+    fighter.dash = null;
   }
 
   function startZcSkill(fighter) {
@@ -7491,6 +8443,12 @@
       dash.shoveDir *= -1;
       dash.shoves -= 1;
       if (dash.shoves <= 0) {
+        const away = Math.atan2(target.y - fighter.y, target.x - fighter.x);
+        target.zcFlungAngle = away;
+        target.zcFlungTimer = 5;
+        target.zcFlungSpeed = 780;
+        addFloatingText(target.x, target.y - 84, "顶飞！", "#c8ffd6", 20, 1.1);
+        addShockwave(target.x, target.y, fighter.char.color, 82, 2.2);
         checkVictory();
         endDash(fighter);
       }
@@ -7936,6 +8894,9 @@
       return;
     }
     fighter.dingdingTriggered = true;
+    fighter.slowTimer = Math.max(fighter.slowTimer, 9999);
+    fighter.slowFactor = Math.min(fighter.slowFactor, 0.75);
+    fighter.dingdingDrainTimer = 1;
     const target = enemyOf(fighter);
     if (!target) {
       return;
@@ -7943,7 +8904,8 @@
     fighter.whip = {
       target,
       remaining: 5,
-      timer: 0.2
+      timer: 0.2,
+      damage: 125
     };
     fighter.dash = null;
     fighter.vx = 0;
@@ -7983,14 +8945,15 @@
       FIELD.bottom - fighter.r
     );
     fighter.facing = angle;
-    dealSkillDamage(target, 125, {
+    dealSkillDamage(target, whip.damage || 125, {
       kind: "passive",
       source: fighter,
       skill: "甲沟炎",
       fromActive: false
     });
-    addFloatingText(target.x, target.y - 62, "鞭腿 -125", "#ffcf7d", 18, 0.8);
+    addFloatingText(target.x, target.y - 62, `鞭腿 -${whip.damage || 125}`, "#ffcf7d", 18, 0.8);
     addShockwave(target.x, target.y, fighter.char.color, 58, 1.5);
+    whip.damage = Math.max(0, (whip.damage || 125) - 25);
     whip.remaining -= 1;
     whip.timer = 0.27;
 
@@ -8024,6 +8987,10 @@
     }
     if (dash.kind === "pursuit") {
       updatePursuitSkill(fighter, delta);
+      return;
+    }
+    if (dash.kind === "zhubiStep") {
+      updateZhubiStep(fighter, delta);
       return;
     }
 
@@ -8356,12 +9323,6 @@
       return { connected: false, amount: 0, avoided: true };
     }
 
-    if (target.char.id === "rengzi" && isSkillDamage(meta) && target.jumpRope > 0) {
-      addFloatingText(target.x + randomBetween(-10, 10), target.y - 68, "闪避!", "#e8dcff", 24, 0.95);
-      addShockwave(target.x, target.y, target.char.color, 54, 1.5);
-      return { connected: false, amount: 0, dodged: true };
-    }
-
     if (
       target.char.id === "jige"
       && meta.kind === "projectile"
@@ -8404,6 +9365,45 @@
       }
     }
 
+    if (target.char.id === "zhubi"
+      && meta.source
+      && meta.source !== target
+      && (meta.kind === "projectile" || meta.kind === "melee" || meta.kind === "dash")
+      && target.zhubiReflectCooldown <= 0
+      && target.passiveSealTimer <= 0
+      && target.hp > 0
+      && Math.random() < 0.4) {
+      target.zhubiReflectCooldown = passiveCooldownFor(target, 30);
+      target.zhubiLinChongTimer = 6;
+      target.zhubiLinChongPulse = 0.2;
+      if (meta.kind === "projectile") {
+        fireProjectileAt(target, "zhubi", meta.source, {
+          damage: Math.max(50, Math.round(rawDamage || 100)),
+          radius: 14,
+          fromActive: false,
+          skill: "上梁山去·反弹",
+          activeId: "zhubi"
+        });
+      } else {
+        dealSkillDamage(meta.source, rawDamage, {
+          kind: "melee",
+          source: target,
+          skill: "上梁山去·反弹",
+          fromActive: false,
+          activeId: "zhubi"
+        });
+        applyKnockback(
+          meta.source,
+          Math.atan2(meta.source.y - target.y, meta.source.x - target.x),
+          700,
+          0.35
+        );
+      }
+      addFloatingText(target.x, target.y - 96, "林冲！长矛反弹", "#fff3c3", 22, 1.3);
+      addShockwave(target.x, target.y, "#fff3c3", 100, 2.5);
+      return { connected: false, amount: 0, reflected: true };
+    }
+
     if (target.char.id === "supergun" && target.passiveCooldown <= 0) {
       const sourceId = meta.source && meta.source.char ? meta.source.char.id : (meta.activeId || "");
       if (meta.kind === "projectile") {
@@ -8427,8 +9427,8 @@
     let damage = Math.max(0, Math.round(rawDamage * (meta.source && meta.source.damageMul ? meta.source.damageMul : 1)));
     let grandmaShare = 0;
     const grandma = target.grandma;
-    if (grandma && grandma.hp > 0 && damage > 0) {
-      grandmaShare = Math.min(50, damage, grandma.hp);
+    if (grandma && grandma.hp > 0 && damage > 0 && (isSkillDamage(meta) || meta.kind === "dash")) {
+      grandmaShare = Math.min(Math.max(1, Math.round(damage * 0.3)), grandma.hp);
       damage -= grandmaShare;
       grandma.hp = Math.max(0, grandma.hp - grandmaShare);
       addFloatingText(target.x + 56, target.y + 46, `姥姥 -${grandmaShare}`, "#ffd5e4", 16, 0.9);
@@ -8437,12 +9437,19 @@
 
     if (target.char.id === "laojiang" && damage > 0) {
       const guards = game.soldiers.filter((soldier) => soldier.owner === target && soldier.hp > 0);
-      for (const guard of guards) {
-        if (damage <= 0) break;
-        const share = Math.min(50, damage, guard.hp);
-        damage -= share;
-        guard.hp = Math.max(0, guard.hp - share);
-        addFloatingText(guard.x, guard.y - 24, `士兵挡 -${share}`, "#bde8ff", 14, 0.8);
+      if (guards.length > 0) {
+        let remaining = Math.min(damage, Math.round(damage * 0.15));
+        for (let index = 0; index < guards.length && remaining > 0; index += 1) {
+          const guard = guards[index];
+          const share = Math.min(guard.hp, Math.ceil(remaining / (guards.length - index)));
+          if (share <= 0) {
+            continue;
+          }
+          damage -= share;
+          remaining -= share;
+          guard.hp = Math.max(0, guard.hp - share);
+          addFloatingText(guard.x, guard.y - 24, `士兵挡 -${share}`, "#bde8ff", 14, 0.8);
+        }
       }
     }
 
@@ -8521,6 +9528,14 @@
 
     if (grandma && grandma.hp <= 0 && !grandma.triggered && target.hp > 0) {
       grandma.triggered = true;
+      const foe = (meta.source && meta.source !== target && meta.source.char)
+        ? meta.source
+        : enemyOf(target);
+      if (foe && foe.char) {
+        foe.slowTimer = Math.max(foe.slowTimer, 9999);
+        foe.slowFactor = Math.min(foe.slowFactor, 0.7);
+        addFloatingText(foe.x, foe.y - 84, "姥姥的怨念 · 本局移速减慢", "#ffd5e4", 18, 1.3);
+      }
       const pursuitTarget = primaryTargetFor(target) || enemyOf(target);
       startPursuitSkill(target, pursuitTarget);
     }
@@ -8570,7 +9585,12 @@
     addShockwave(WORLD.width / 2, WORLD.height / 2, "#ffdf8a", 220, 4);
     updateStatus();
     settleBet();
-    playBattleEndCue();
+    if (game.mode === "boss" && game.winnerTeam === "red") {
+      startBossVictoryCutscene();
+    } else {
+      playBattleEndCue();
+    }
+    onMatchFinished();
   }
 
   function isPointInStrait(x, y, strait) {
@@ -8627,12 +9647,19 @@
       if (!drain || !drain.owner || drain.owner.hp <= 0) {
         continue;
       }
+      if (Number.isFinite(drain.life)) {
+        drain.life -= delta;
+        if (drain.life <= 0) {
+          drain.dead = true;
+          continue;
+        }
+      }
       for (const target of enemyTargetsFor(drain.owner)) {
         if (!target || target.hp <= 0) {
           continue;
         }
         if (Math.hypot(drain.x - target.x, drain.y - target.y) <= drain.radius + target.r * 0.5) {
-          dealSkillDamage(target, 200, {
+          dealSkillDamage(target, 100, {
             kind: "trap",
             source: drain.owner,
             skill: "地漏",
@@ -8671,13 +9698,133 @@
         }
         if (Math.hypot(pool.x - target.x, pool.y - target.y) <= pool.radius + target.r * 0.3) {
           pool.hitCooldowns[key] = 1.4;
-          applyPoison(target, pool.owner);
+          applyPoison(target, pool.owner, pool.poisonDuration || 5);
           target.slowTimer = Math.max(target.slowTimer, 3);
           target.slowFactor = Math.min(target.slowFactor, 0.7);
         }
       }
     }
     game.smokePools = game.smokePools.filter((pool) => !pool.dead);
+  }
+
+  function updateLightWaves(delta) {
+    for (const wave of game.lightWaves) {
+      wave.life -= delta;
+      wave.radius += (wave.speed || 105) * delta;
+      if (wave.life <= 0) {
+        wave.dead = true;
+        continue;
+      }
+      for (const enemy of enemyTargetsFor(wave.owner)) {
+        if (!enemy || enemy.hp <= 0 || wave.hit.has(enemy)) {
+          continue;
+        }
+        const distance = Math.hypot(enemy.x - wave.x, enemy.y - wave.y);
+        if (Math.abs(distance - wave.radius) <= 30) {
+          wave.hit.add(enemy);
+          dealSkillDamage(enemy, 150, {
+            kind: "projectile",
+            source: wave.owner,
+            skill: "我嗓门不大！",
+            fromActive: true,
+            activeId: "shaoye"
+          });
+          addFloatingText(enemy.x, enemy.y - 70, "-150 光波", "#eeddff", 18, 1.0);
+        }
+      }
+    }
+    game.lightWaves = game.lightWaves.filter((wave) => !wave.dead);
+  }
+
+  function updateDogs(delta) {
+    for (const dog of game.dogs) {
+      if (!dog.owner || dog.owner.hp <= 0) {
+        dog.dead = true;
+        continue;
+      }
+      if (dog.state === "bite") {
+        dog.biteTimer -= delta;
+        if (dog.biteTimer <= 0) {
+          dog.dead = true;
+        }
+        continue;
+      }
+      dog.buffer = Math.max(0, dog.buffer - delta);
+      dog.wanderAngle += randomBetween(-0.12, 0.12);
+      dog.x += Math.cos(dog.wanderAngle) * 82 * delta;
+      dog.y += Math.sin(dog.wanderAngle) * 82 * delta;
+      if (dog.x <= FIELD.left + 21 || dog.x >= FIELD.right - 21) {
+        dog.wanderAngle = Math.PI - dog.wanderAngle;
+        dog.x = clamp(dog.x, FIELD.left + 21, FIELD.right - 21);
+      }
+      if (dog.y <= FIELD.top + 21 || dog.y >= FIELD.bottom - 21) {
+        dog.wanderAngle = -dog.wanderAngle;
+        dog.y = clamp(dog.y, FIELD.top + 21, FIELD.bottom - 21);
+      }
+      if (dog.buffer > 0) {
+        continue;
+      }
+      let nearest = null;
+      let nearestDist = 280;
+      for (const fighter of game.fighters) {
+        if (fighter.hp <= 0 || fighter.laughTimer > 0 || fighter.dogBiteTimer > 0) {
+          continue;
+        }
+        const distance = Math.hypot(fighter.x - dog.x, fighter.y - dog.y);
+        if (distance < nearestDist) {
+          nearest = fighter;
+          nearestDist = distance;
+        }
+      }
+      if (!nearest) {
+        continue;
+      }
+      const angle = Math.atan2(nearest.y - dog.y, nearest.x - dog.x);
+      dog.x += Math.cos(angle) * 260 * delta;
+      dog.y += Math.sin(angle) * 260 * delta;
+      if (Math.hypot(nearest.x - dog.x, nearest.y - dog.y) < nearest.r + 24) {
+        dog.state = "bite";
+        dog.biteTimer = 5;
+        nearest.dogBiteTimer = 5;
+        nearest.dogBiteTick = 1;
+        nearest.vx = 0;
+        nearest.vy = 0;
+        addFloatingText(nearest.x, nearest.y - 82, "偶买噶撕咬！", "#f0e6c8", 20, 1.2);
+      }
+    }
+    game.dogs = game.dogs.filter((dog) => !dog.dead);
+  }
+
+  function updateChickens(delta) {
+    for (const chicken of game.chickens) {
+      chicken.y += (chicken.vy || 190) * delta;
+      if (chicken.y > FIELD.bottom + 24) {
+        chicken.dead = true;
+        continue;
+      }
+      for (const fighter of game.fighters) {
+        if (fighter.hp <= 0) {
+          continue;
+        }
+        if (Math.hypot(chicken.x - fighter.x, chicken.y - fighter.y) < fighter.r + 16) {
+          if (fighter.char.id === "jizhang") {
+            fighter.hp = Math.min(fighter.maxHp, fighter.hp + 75);
+            addFloatingText(chicken.x, chicken.y - 24, "+75 炸鸡", "#ffe066", 16, 0.9);
+          } else {
+            fighter.hp = Math.max(0, fighter.hp - 50);
+            addFloatingText(chicken.x, chicken.y - 24, "-50 炸鸡", "#ff9c9c", 16, 0.9);
+            const host = game.fighters.find((item) => item.char.id === "jizhang" && item.kfcTriggered);
+            if (host) {
+              host.kfcHits = (host.kfcHits || 0) + 1;
+            }
+            checkVictory();
+          }
+          chicken.dead = true;
+          break;
+        }
+      }
+    }
+    game.chickens = game.chickens.filter((chicken) => !chicken.dead);
   }
 
   function updateProjectiles(delta) {
@@ -8696,6 +9843,32 @@
       if (projectile.decayDamage) {
         const progress = clamp(projectile.age / 3, 0, 1);
         projectile.damage = Math.round(500 - 400 * progress);
+      }
+
+      if (projectile.decaySpeed) {
+        const currentSpeed = Math.hypot(projectile.vx, projectile.vy);
+        const nextSpeed = Math.max(55, currentSpeed - 60 * delta);
+        const direction = Math.atan2(projectile.vy, projectile.vx);
+        projectile.vx = Math.cos(direction) * nextSpeed;
+        projectile.vy = Math.sin(direction) * nextSpeed;
+        projectile.speed = nextSpeed;
+      }
+
+      if (projectile.type === "slipper") {
+        projectile.trailTimer = (projectile.trailTimer || 0) - delta;
+        if (projectile.trailTimer <= 0) {
+          projectile.trailTimer = 0.13;
+          game.smokePools.push({
+            x: projectile.x,
+            y: projectile.y,
+            radius: 24,
+            life: 1,
+            maxLife: 1,
+            owner: projectile.owner,
+            poisonDuration: 2,
+            hitCooldowns: {}
+          });
+        }
       }
 
       const slowFactor = projectileStraitSlowFactor(projectile);
@@ -8718,7 +9891,7 @@
       const bounced = bounceProjectileOffWalls(projectile);
       if (bounced && projectile.splitOnBounce && projectile.type === "zhaodiao") {
         projectile.bounces += 1;
-        if (projectile.bounces === 1) {
+        if (projectile.bounces === 3) {
           splitZhaodiaoProjectile(projectile);
           projectile.dead = true;
           continue;
@@ -8967,12 +10140,71 @@
       }
     }
 
+    if (fighter.danceTimer > 0) {
+      fighter.vx = 0;
+      fighter.vy = 0;
+    }
+
+    if (fighter.shaoyeShakeTimer > 0) {
+      fighter.shaoyeShakeTimer = Math.max(0, fighter.shaoyeShakeTimer - delta);
+      fighter.vx = 0;
+      fighter.vy = 0;
+      const baseX = Number.isFinite(fighter.shaoyeShakeX) ? fighter.shaoyeShakeX : fighter.x;
+      const baseY = Number.isFinite(fighter.shaoyeShakeY) ? fighter.shaoyeShakeY : fighter.y;
+      fighter.x = clamp(baseX + randomBetween(-3, 3), FIELD.left + fighter.r, FIELD.right - fighter.r);
+      fighter.y = clamp(baseY + randomBetween(-3, 3), FIELD.top + fighter.r, FIELD.bottom - fighter.r);
+    }
+
+    if (fighter.char.id === "dingding" && fighter.dingdingTriggered && fighter.hp > 0 && !game.over) {
+      fighter.dingdingDrainTimer = (fighter.dingdingDrainTimer === undefined ? 1 : fighter.dingdingDrainTimer) - delta;
+      if (fighter.dingdingDrainTimer <= 0) {
+        fighter.dingdingDrainTimer += 1;
+        fighter.hp = Math.max(0, fighter.hp - 10);
+        addFloatingText(fighter.x + randomBetween(-6, 6), fighter.y - 62, "-10 甲沟炎", "#ffb347", 13, 0.7);
+        if (fighter.hp <= 0) {
+          checkVictory();
+        }
+      }
+    }
+
     if (fighter.stolenSkill) {
       fighter.stolenSkill.timer -= delta;
       if (fighter.stolenSkill.timer <= 0) {
         addFloatingText(fighter.x, fighter.y - 96, "技能返还", "#d1f0ff", 16, 1.0);
         fighter.stolenSkill = null;
       }
+    }
+
+    if (fighter.laughTimer > 0) {
+      fighter.vx = 0;
+      fighter.vy = 0;
+      fighter.laughTimer = Math.max(0, fighter.laughTimer - delta);
+      fighter.laughTick -= delta;
+      if (fighter.laughTick <= 0) {
+        fighter.laughTick += 2;
+        fighter.hp = Math.max(0, fighter.hp - 75);
+        addFloatingText(fighter.x, fighter.y - 60, "-75 笑到尴尬", "#ffe066", 16, 0.8);
+        if (fighter.hp <= 0) {
+          checkVictory();
+        }
+      }
+      return;
+    }
+
+    if (fighter.dogBiteTimer > 0) {
+      fighter.vx = 0;
+      fighter.vy = 0;
+      fighter.dogBiteTimer = Math.max(0, fighter.dogBiteTimer - delta);
+      fighter.dogBiteTick -= delta;
+      if (fighter.dogBiteTick <= 0) {
+        fighter.dogBiteTick += 1;
+        fighter.hp = Math.max(0, fighter.hp - 50);
+        addFloatingText(fighter.x, fighter.y - 60, "-50 撕咬", "#f0e6c8", 16, 0.8);
+        if (fighter.hp <= 0) {
+          checkVictory();
+        }
+      }
+      return;
     }
 
     if (fighter.spearReturnTimer > 0) {
@@ -9012,6 +10244,7 @@
             y: fighter.y,
             radius: 92,
             life: 3.5,
+            maxLife: 3.5,
             owner: fighter,
             hitCooldowns: {}
           });
@@ -9034,11 +10267,25 @@
       }
     }
 
-    if (fighter.char.id === "laojiang"
-      && fighter.hp < 500
-      && !fighter.straitTriggered
-      && fighter.passiveSealTimer <= 0) {
-      createStrait(fighter);
+    if (fighter.char.id === "laojiang" && fighter.hp > 0) {
+      fighter.goldCouponCooldown = Math.max(0, (fighter.goldCouponCooldown || 0) - delta);
+      if (fighter.hp < 500
+        && fighter.goldCouponCooldown <= 0
+        && fighter.passiveSealTimer <= 0) {
+        fighter.goldCouponCooldown = 60;
+        const coupon = Math.max(1, Math.round(fighter.hp * 0.2));
+        fighter.hp = Math.max(1, fighter.hp - coupon);
+        for (let index = 0; index < 3; index += 1) {
+          placeSoldier(fighter, true);
+        }
+        for (const soldier of game.soldiers) {
+          if (soldier.owner === fighter && soldier.hp > 0) {
+            soldier.hp = soldier.maxHp;
+          }
+        }
+        addFloatingText(fighter.x, fighter.y - 104, `金圆券大放送！-${coupon} 生命`, "#ffe39a", 24, 1.4);
+        addShockwave(fighter.x, fighter.y, "#ffd166", 130, 3);
+      }
     }
 
     if (fighter.poison) {
@@ -9210,8 +10457,38 @@
       return;
     }
 
+    if (fighter.knockbackTimer > 0) {
+      fighter.knockbackTimer = Math.max(0, fighter.knockbackTimer - delta);
+      fighter.x += fighter.knockbackVx * delta;
+      fighter.y += fighter.knockbackVy * delta;
+      fighter.vx = fighter.knockbackVx;
+      fighter.vy = fighter.knockbackVy;
+      fighter.facing = Math.atan2(fighter.knockbackVy, fighter.knockbackVx);
+      const kbLeft = FIELD.left + fighter.r;
+      const kbRight = FIELD.right - fighter.r;
+      const kbTop = FIELD.top + fighter.r;
+      const kbBottom = FIELD.bottom - fighter.r;
+      if (fighter.x < kbLeft || fighter.x > kbRight || fighter.y < kbTop || fighter.y > kbBottom) {
+        fighter.x = clamp(fighter.x, kbLeft, kbRight);
+        fighter.y = clamp(fighter.y, kbTop, kbBottom);
+        fighter.knockbackTimer = 0;
+      }
+      if (fighter.knockbackTimer <= 0) {
+        fighter.vx = fighter.baseVx;
+        fighter.vy = fighter.baseVy;
+      }
+      fighter.trail.push({ x: fighter.x, y: fighter.y });
+      if (fighter.trail.length > 8) {
+        fighter.trail.shift();
+      }
+      return;
+    }
+
     let movementFactor = fighter.slowTimer > 0 ? fighter.slowFactor : 1;
     movementFactor *= fighterStraitSlowFactor(fighter);
+    if (fighter.jumpRope > 0) {
+      movementFactor *= 1.7;
+    }
 
     fighter.x += fighter.vx * delta * movementFactor * (fighter.speedMul || 1) * FIGHTER_MOVE_SCALE;
     fighter.y += fighter.vy * delta * movementFactor * (fighter.speedMul || 1) * FIGHTER_MOVE_SCALE;
@@ -9232,22 +10509,17 @@
         continue;
       }
       if (soldier.kind === "follower") {
-        const targetX = clamp(soldier.owner.x + soldier.side * 36, FIELD.left + 24, FIELD.right - 24);
-        const targetY = clamp(soldier.owner.y, FIELD.top + 24, FIELD.bottom - 24);
+        const orbit = soldier.radius || 54;
+        const targetX = clamp(soldier.owner.x + Math.cos(soldier.angle || 0) * orbit, FIELD.left + 24, FIELD.right - 24);
+        const targetY = clamp(soldier.owner.y + Math.sin(soldier.angle || 0) * orbit, FIELD.top + 24, FIELD.bottom - 24);
         soldier.x += (targetX - soldier.x) * Math.min(1, delta * 8);
         soldier.y += (targetY - soldier.y) * Math.min(1, delta * 8);
-      }
-      soldier.expireTimer = Math.max(0, (soldier.expireTimer === undefined ? SOLDIER_LIFETIME : soldier.expireTimer) - delta);
-      if (soldier.expireTimer <= 0) {
-        soldier.hp = 0;
-        addFloatingText(soldier.x, soldier.y - 38, "士兵到期", "#8fc8ff", 17, 1.0);
-        continue;
       }
       soldier.fireTimer -= delta;
       if (soldier.fireTimer > 0) {
         continue;
       }
-      soldier.fireTimer = 8;
+      soldier.fireTimer = 5;
       const target = enemyOf(soldier.owner);
       if (!target || target.hp <= 0) {
         continue;
@@ -9256,17 +10528,13 @@
         originX: soldier.x,
         originY: soldier.y,
         offset: 24,
-        damage: 50,
+        damage: 15,
         radius: 7,
         fromActive: true,
         skill: "反攻大陆",
         activeId: soldier.activeId || "laojiang",
         sourceSoldier: soldier
       });
-      soldier.shotsLeft = (soldier.shotsLeft === undefined ? 3 : soldier.shotsLeft) - 1;
-      if (soldier.shotsLeft <= 0) {
-        soldier.hp = 0;
-      }
       addFloatingText(soldier.x, soldier.y - 34, "🥶 射击", "#c4e8ff", 15, 0.8);
     }
     game.soldiers = game.soldiers.filter((soldier) => soldier.hp > 0);
@@ -9603,7 +10871,10 @@
     updateStatus();
     updateBattleHud();
     settleBet();
-    playBattleEndCue();
+    if (!(game.mode === "boss" && game.winnerTeam === "red")) {
+      playBattleEndCue();
+    }
+    onMatchFinished();
   }
 
   function updateSpecialCharacters(delta) {
@@ -9669,36 +10940,126 @@
         }
       }
 
-      if (fighter.char.id === "laojiang" && fighter.hp < 200) {
-        if (fighter.airdropTimer === undefined) {
-          fighter.airdropTimer = 30;
-        }
-        fighter.airdropTimer -= delta;
-        if (fighter.airdropTimer <= 0) {
-          fighter.airdropTimer = 30;
-          game.airdrops.push({
-            x: clamp(fighter.x + randomBetween(-180, 180), FIELD.left + 30, FIELD.right - 30),
-            y: clamp(fighter.y + randomBetween(-140, 140), FIELD.top + 30, FIELD.bottom - 30),
-            timer: 8
-          });
-          addFloatingText(fighter.x, fighter.y - 96, "空投补给", "#ffe39a", 20, 1.3);
+      if (fighter.char.id === "zhubi") {
+        fighter.zhubiReflectCooldown = Math.max(0, (fighter.zhubiReflectCooldown || 0) - delta);
+        if (fighter.zhubiLinChongTimer > 0) {
+          fighter.zhubiLinChongTimer = Math.max(0, fighter.zhubiLinChongTimer - delta);
+          fighter.zhubiLinChongPulse = (fighter.zhubiLinChongPulse || 0) - delta;
+          if (fighter.zhubiLinChongPulse <= 0
+            && !fighter.dash
+            && !fighter.whip
+            && fighter.stunTimer <= 0
+            && fighter.hp > 0) {
+            fighter.zhubiLinChongPulse = 2;
+            if (primaryTargetFor(fighter) || enemyOf(fighter)) {
+              startMeleeSkill(fighter, {
+                skill: "林冲·长矛横斩",
+                lockDuration: 0.5,
+                dashDuration: 0.35,
+                cycles: 1,
+                damage: 75,
+                fromActive: false,
+                activeId: "zhubi"
+              });
+            }
+          }
+          if (fighter.zhubiLinChongTimer <= 0) {
+            addFloatingText(fighter.x, fighter.y - 90, "林冲状态结束", "#fff3c3", 16, 1.0);
+          }
         }
       }
 
-      if (fighter.char.id === "zhubi") {        fighter.zhubiTimer -= delta;
-        if (fighter.zhubiTimer <= 0) {
-          fighter.zhubiTimer = 25;
-          const canSacrifice = fighter.hp > 200;
-          const chooseGain = Math.random() < 0.5 || !canSacrifice;
-          if (chooseGain) {
-            fighter.maxHp += 350;
-            fighter.hp += 350;
-            fighter.skillCooldown += 3;
-            addFloatingText(fighter.x, fighter.y - 96, "赊大师：生命+350 / CD+3", "#fff3c3", 19, 1.4);
+      if (fighter.char.id === "shaoye") {
+        fighter.danceCooldown = Math.max(0, (fighter.danceCooldown || 0) - delta);
+        if (fighter.danceTimer > 0) {
+          fighter.danceTimer = Math.max(0, fighter.danceTimer - delta);
+          fighter.vx = 0;
+          fighter.vy = 0;
+          for (const enemy of enemyTargetsFor(fighter)) {
+            if (enemy.laughTimer <= 0 && Math.hypot(enemy.x - fighter.x, enemy.y - fighter.y) <= 240) {
+              startLaugh(enemy, 8, fighter);
+            }
+          }
+          if (fighter.danceTimer <= 0) {
+            for (const enemy of enemyTargetsFor(fighter)) {
+              if (enemy.laughSource === fighter && enemy.laughTimer > 0) {
+                enemy.laughTimer = 0;
+                enemy.laughTick = 0;
+                enemy.laughSource = null;
+                addFloatingText(enemy.x, enemy.y - 70, "笑完了", "#eeddff", 15, 0.9);
+              }
+            }
+            addFloatingText(fighter.x, fighter.y - 80, "跳完了", "#eeddff", 16, 1.0);
+          }
+        } else if (fighter.danceCooldown <= 0 && fighter.stunTimer <= 0 && fighter.hp > 0) {
+          fighter.danceTimer = 8;
+          fighter.danceCooldown = 35;
+          addFloatingText(fighter.x, fighter.y - 92, "跳街舞！", "#eeddff", 22, 1.3);
+          addShockwave(fighter.x, fighter.y, "#c39bff", 100, 2.5);
+          for (const enemy of enemyTargetsFor(fighter)) {
+            if (Math.hypot(enemy.x - fighter.x, enemy.y - fighter.y) <= 240) {
+              startLaugh(enemy, 8, fighter);
+            }
+          }
+        }
+      }
+
+      if (fighter.char.id === "jizhang" && !fighter.kfcTriggered && fighter.hp < 300 && fighter.hp > 0) {
+        startKfcField(fighter);
+      }
+
+      if (fighter.char.id === "jizhang" && fighter.kfcTriggered && fighter.hp > 0) {
+        fighter.kfcChickenTimer = (fighter.kfcChickenTimer === undefined ? 0 : fighter.kfcChickenTimer) - delta;
+        if (fighter.kfcChickenTimer <= 0) {
+          fighter.kfcChickenTimer = 2.0;
+          game.chickens.push({
+            x: randomBetween(FIELD.left + 40, FIELD.right - 40),
+            y: FIELD.top - 24,
+            vy: 180,
+            dead: false
+          });
+        }
+      }
+
+      if (fighter.char.id === "shitou") {
+        fighter.dogCooldown = Math.max(0, (fighter.dogCooldown || 0) - delta);
+        if (fighter.dogCooldown <= 0 && !game.dogs.some((dog) => dog.owner === fighter)) {
+          fighter.dogCooldown = 35;
+          game.dogs.push({
+            owner: fighter,
+            x: clamp(fighter.x + 46, FIELD.left + 20, FIELD.right - 20),
+            y: clamp(fighter.y, FIELD.top + 20, FIELD.bottom - 20),
+            buffer: 5,
+            wanderAngle: randomBetween(0, TAU),
+            state: "wander",
+            biteTimer: 0
+          });
+          addFloatingText(fighter.x, fighter.y - 92, "偶买噶出动🐶", "#f0e6c8", 20, 1.2);
+        }
+      }
+
+      if (fighter.char.id === "chushi") {
+        fighter.chushiPassiveTimer = (fighter.chushiPassiveTimer === undefined ? 30 : fighter.chushiPassiveTimer) - delta;
+        if (fighter.chushiPassiveTimer <= 0 && fighter.hp > 0) {
+          fighter.chushiPassiveTimer = 30;
+          const stale = game.projectiles.filter((projectile) => (
+            !projectile.dead && projectile.owner !== fighter && projectile.age >= 4
+          ));
+          if (stale.length > 0) {
+            let heal = 0;
+            for (const projectile of stale) {
+              projectile.dead = true;
+              heal += 100;
+            }
+            fighter.hp = Math.min(fighter.maxHp, fighter.hp + heal);
+            addFloatingText(fighter.x, fighter.y - 98, `这也不能浪费！+${heal}`, "#d6ffe4", 20, 1.3);
+            addShockwave(fighter.x, fighter.y, "#7fdca4", 100, 2);
+          } else if (Math.random() < 0.5) {
+            fighter.hp = Math.min(fighter.maxHp, fighter.hp + 150);
+            addFloatingText(fighter.x, fighter.y - 92, "三叉戟：回复150", "#d6ffe4", 18, 1.2);
           } else {
-            fighter.hp = Math.max(1, fighter.hp - 200);
-            fighter.skillCooldown = Math.max(0, fighter.skillCooldown - 5);
-            addFloatingText(fighter.x, fighter.y - 96, "赊大师：生命-200 / CD-5", "#ffd4a0", 19, 1.4);
+            fighter.chushiBonus = (fighter.chushiBonus || 0) + 50;
+            addFloatingText(fighter.x, fighter.y - 92, "三叉戟：下次伤害+50", "#d6ffe4", 18, 1.2);
           }
         }
       }
@@ -9759,6 +11120,7 @@
     }
     if (game.over) {
       updateEffects(delta);
+      updateBossVictoryCutscene(delta);
       updateResult(delta);
       return;
     }
@@ -9798,6 +11160,9 @@
       updateDrains(delta);
       updateAirdrops(delta);
       updateSmokePools(delta);
+      updateLightWaves(delta);
+      updateDogs(delta);
+      updateChickens(delta);
     }
 
     if (!game.over) {
@@ -9847,6 +11212,7 @@
     }
     if (game.mode === "tower") {
       showTowerAfterBattle();
+      playBattleEndCue();
       return;
     }
     game.resultShown = true;
@@ -9904,7 +11270,13 @@
         updateCoinDisplays();
         resultTitle.textContent = "讨伐成功";
         resultSubtitle.textContent = `蒋王博士被击败 · ${"★".repeat(stars)}${"☆".repeat(3 - stars)} · 获得 ${reward} 竞猜币（用时 ${formatTime(game.elapsed)}）`;
-        playOneShot(BOSS_VICTORY_AUDIO, 0.9);
+        if (game.bossVictory && game.bossVictory.music) {
+          try {
+            game.bossVictory.music.pause();
+          } catch (error) {
+            // ignore audio errors
+          }
+        }
       } else {
         resultTitle.textContent = "挑战失败";
         resultSubtitle.textContent = "队伍全员倒下，蒋王博士仍在海峡后方。";
@@ -9914,6 +11286,9 @@
 
     battleResult.classList.add("is-open");
     battleResult.setAttribute("aria-hidden", "false");
+    if (game.mode === "boss" && game.winnerTeam === "red") {
+      playBossResultMusic();
+    }
     replayBtn.focus({ preventScroll: true });
   }
 
@@ -10207,7 +11582,8 @@
 
   function drawSmokePools() {
     for (const pool of game.smokePools) {
-      const fade = clamp(pool.life / 4, 0, 1);
+      const maxLife = pool.maxLife || 4;
+      const fade = clamp(pool.life / maxLife, 0, 1);
       ctx.save();
       ctx.globalAlpha = 0.24 + fade * 0.2;
       ctx.beginPath();
@@ -10220,6 +11596,67 @@
       ctx.beginPath();
       ctx.arc(pool.x, pool.y, pool.radius * 0.55, 0, TAU);
       ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawLightWaves() {
+    for (const wave of game.lightWaves) {
+      const alpha = clamp(wave.life / wave.maxLife, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = 0.18 + alpha * 0.35;
+      ctx.strokeStyle = "#eeddff";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(wave.x, wave.y, wave.radius, 0, TAU);
+      ctx.stroke();
+      ctx.globalAlpha *= 0.5;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(wave.x, wave.y, Math.max(1, wave.radius - 8), 0, TAU);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawDogs() {
+    for (const dog of game.dogs) {
+      ctx.save();
+      ctx.font = '30px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🐶", dog.x, dog.y);
+      if (dog.buffer > 0) {
+        ctx.font = `700 9px ${FONT}`;
+        ctx.fillStyle = "rgba(240, 230, 200, 0.85)";
+        ctx.fillText(`缓冲 ${dog.buffer.toFixed(1)}s`, dog.x, dog.y - 26);
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawChickens() {
+    for (const chicken of game.chickens) {
+      ctx.save();
+      const glow = ctx.createRadialGradient(chicken.x, chicken.y, 4, chicken.x, chicken.y, 48);
+      glow.addColorStop(0, "rgba(255, 232, 130, 0.68)");
+      glow.addColorStop(1, "rgba(255, 210, 80, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(chicken.x, chicken.y, 48, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 238, 160, 0.45)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(chicken.x, chicken.y - 62);
+      ctx.lineTo(chicken.x, chicken.y - 20);
+      ctx.stroke();
+      ctx.font = '52px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.shadowColor = "rgba(60, 30, 0, 0.95)";
+      ctx.shadowBlur = 10;
+      ctx.fillText("🍗", chicken.x, chicken.y);
       ctx.restore();
     }
   }
@@ -10249,16 +11686,21 @@
         continue;
       }
       ctx.save();
+      ctx.globalAlpha = 1;
       ctx.beginPath();
       ctx.ellipse(soldier.x, soldier.y + 22, 28, 8, 0, 0, TAU);
       ctx.fillStyle = "rgba(0, 15, 34, 0.3)";
       ctx.fill();
-      ctx.strokeStyle = "rgba(155, 217, 255, 0.55)";
-      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(soldier.x, soldier.y, 29, 0, TAU);
+      ctx.arc(soldier.x, soldier.y, 30, 0, TAU);
+      ctx.fillStyle = "rgba(120, 200, 255, 0.34)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(220, 248, 255, 0.95)";
+      ctx.lineWidth = 3;
       ctx.stroke();
-      ctx.font = '34px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+      ctx.shadowColor = "rgba(150, 220, 255, 0.9)";
+      ctx.shadowBlur = 12;
+      ctx.font = '38px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("🥶", soldier.x, soldier.y - 1);
@@ -10593,6 +12035,21 @@
       ctx.restore();
     }
 
+    if (fighter.char.id === "zhubi" && fighter.zhubiLinChongTimer > 0) {
+      const pulse = 0.7 + Math.sin(game.elapsed * 8) * 0.2;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(fighter.x, centerY, 52, 0, TAU);
+      ctx.strokeStyle = `rgba(255, 220, 120, ${pulse * 0.85})`;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.font = `800 11px ${FONT}`;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fff3c3";
+      ctx.fillText("林冲", fighter.x, centerY - 66);
+      ctx.restore();
+    }
+
     if (fighter.redWarmTimer > 0) {
       const warmRadius = fighter.towerBall ? (fighter.r || 30) : 44 * FIGHTER_VISUAL_SCALE;
       const warmGradient = ctx.createRadialGradient(
@@ -10625,7 +12082,7 @@
       ctx.font = `700 10px ${FONT}`;
       ctx.textAlign = "center";
       ctx.fillStyle = "#e9e0ff";
-      ctx.fillText("跳绳闪避", fighter.x, centerY + 60);
+      ctx.fillText("跳绳加速", fighter.x, centerY + 60);
     }
 
     if (fighter.char.id === "chougei" && fighter.smokeTimer > 0) {
@@ -10748,6 +12205,14 @@
         return "#f2b69a";
       case "zhubi":
         return "#e6d08a";
+      case "basketball":
+        return "#ff9c5a";
+      case "meatball":
+        return "#f0b29a";
+      case "fish":
+        return "#9fd8ff";
+      case "slipper":
+        return "#c9b27a";
       case "pea":
         return "#8dff9d";
       case "fist":
@@ -10941,6 +12406,29 @@
         ctx.strokeStyle = "#5f4919";
         ctx.lineWidth = 1.5;
         ctx.stroke();
+      } else if (projectile.type === "basketball") {
+        ctx.font = '36px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("🏀", 0, 0);
+      } else if (projectile.type === "meatball") {
+        ctx.beginPath();
+        ctx.arc(0, 0, projectile.radius, 0, TAU);
+        ctx.fillStyle = "#f0b29a";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.5)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      } else if (projectile.type === "fish") {
+        ctx.font = '36px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("🐟", 0, 0);
+      } else if (projectile.type === "slipper") {
+        ctx.font = '24px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("🩴", 0, 0);
       } else if (projectile.type === "pea") {
         ctx.beginPath();
         ctx.arc(0, 0, projectile.radius + 2.5, 0, TAU);
@@ -11252,6 +12740,8 @@
     drawDrains();
     drawAirdrops();
     drawSmokePools();
+    drawLightWaves();
+    drawDogs();
     if (game.mode === "boss") {
       drawBossWorld();
     }
@@ -11263,6 +12753,12 @@
         drawFighter(fighter);
       }
     }
+
+    if (game.bossVictory && game.bossVictory.active) {
+      drawBossVictoryFlag();
+    }
+
+    drawChickens();
 
     if (settings.healthBars && !game.preludeActive) {
       for (const fighter of game.fighters) {
@@ -11280,7 +12776,10 @@
     }
 
     if (game.over) {
-      drawGameOverOverlay();
+      const bossVictory = game.mode === "boss" && game.winnerTeam === "red";
+      if (!bossVictory) {
+        drawGameOverOverlay();
+      }
     } else if (game.paused) {
       drawPauseOverlay();
     }
@@ -12579,7 +14078,8 @@
     const isBoss = activeScreen === "battle"
       && game.mode === "boss"
       && game.boss
-      && !(game.bossIntro && game.bossIntro.active);
+      && !(game.bossIntro && game.bossIntro.active)
+      && !(game.bossVictory && game.bossVictory.active);
     bossHud.hidden = !isBoss;
     if (!isBoss) {
       return;
@@ -13189,54 +14689,51 @@
     selectGalleryCharacter(button.dataset.galleryCharacter);
   });
 
-  galleryStrip.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0) {
-      return;
-    }
-    galleryDrag = {
-      startX: event.clientX,
-      startScroll: galleryStrip.scrollLeft,
-      moved: false
-    };
-  });
-
-  galleryStrip.addEventListener("pointermove", (event) => {
-    if (!galleryDrag) {
-      return;
-    }
-    const delta = event.clientX - galleryDrag.startX;
-    if (Math.abs(delta) > 8) {
-      galleryDrag.moved = true;
-    }
-    if (galleryDrag.moved) {
-      galleryStrip.scrollLeft = galleryDrag.startScroll - delta;
-    }
-  });
-
-  galleryStrip.addEventListener("pointerup", (event) => {
-    if (!galleryDrag) {
-      return;
-    }
-    const drag = galleryDrag;
-    galleryDrag = null;
-    const delta = event.clientX - drag.startX;
-    if (drag.moved && Math.abs(delta) > 34) {
-      suppressGalleryClick = true;
-      const visible = galleryVisibleCharacters();
-      const currentIndex = visible.findIndex((character) => character.id === galleryState.selectedId);
-      const nextIndex = clamp(currentIndex + (delta < 0 ? 1 : -1), 0, visible.length - 1);
-      if (nextIndex !== currentIndex) {
-        selectGalleryCharacter(visible[nextIndex].id);
+  if (galleryPortrait) {
+    galleryPortrait.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
       }
-      window.setTimeout(() => {
-        suppressGalleryClick = false;
-      }, 0);
-    }
-  });
+      gallerySwipe = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY
+      };
+      if (galleryPortrait.setPointerCapture) {
+        try {
+          galleryPortrait.setPointerCapture(event.pointerId);
+        } catch (error) {
+          // ignore pointer capture errors
+        }
+      }
+    });
 
-  galleryStrip.addEventListener("pointercancel", () => {
-    galleryDrag = null;
-  });
+    galleryPortrait.addEventListener("pointerup", (event) => {
+      if (!gallerySwipe || event.pointerId !== gallerySwipe.id) {
+        return;
+      }
+      const swipe = gallerySwipe;
+      gallerySwipe = null;
+      const dx = event.clientX - swipe.x;
+      const dy = event.clientY - swipe.y;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) {
+        return;
+      }
+      const visible = galleryVisibleCharacters();
+      const current = visible.findIndex((character) => character.id === galleryState.selectedId);
+      if (current < 0) {
+        return;
+      }
+      const next = clamp(current + (dx < 0 ? 1 : -1), 0, visible.length - 1);
+      if (next !== current) {
+        selectGalleryCharacter(visible[next].id);
+      }
+    });
+
+    galleryPortrait.addEventListener("pointercancel", () => {
+      gallerySwipe = null;
+    });
+  }
 
   startBattleBtn.addEventListener("click", () => {
     if (bossState.selectActive) {
@@ -13357,6 +14854,26 @@
   exitButton.addEventListener("click", openExitModal);
   cancelExitBtn.addEventListener("click", closeExitModal);
   confirmExitBtn.addEventListener("click", confirmExit);
+
+  if (menuTitle && menuTitleTip) {
+    menuTitle.addEventListener("click", () => {
+      const visible = menuTitleTip.classList.toggle("is-visible");
+      menuTitleTip.setAttribute("aria-hidden", String(!visible));
+      unlockAchievement("title_click");
+    });
+    menuTitle.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        menuTitle.click();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        menuTitleTip.classList.remove("is-visible");
+        menuTitleTip.setAttribute("aria-hidden", "true");
+      }
+    });
+  }
 
   exitModal.addEventListener("click", (event) => {
     if (event.target === exitModal) {
@@ -13963,6 +15480,7 @@
   window.__g304Back = handleBack;
 
   loadSettings();
+  unlockAchievement("first_open");
   loadSelection();
   loadBetCoins();
   loadShop();

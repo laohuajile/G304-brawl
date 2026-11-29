@@ -6148,6 +6148,9 @@
       justify-content: center;
       min-height: 400px;
       overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
       background:
         radial-gradient(circle at 50% 38%, var(--glow), transparent 58%),
         linear-gradient(160deg, rgba(13, 35, 52, 0.84), rgba(4, 12, 21, 0.98));
@@ -8581,6 +8584,395 @@
       }
     }
 
+    /* ---------- menu title interaction ---------- */
+    .menu-title {
+      cursor: pointer;
+    }
+
+    .menu-title:focus-visible {
+      outline: 2px solid rgba(101, 215, 255, 0.6);
+      outline-offset: 6px;
+      border-radius: 8px;
+    }
+
+    .menu-title-tip {
+      position: fixed;
+      top: 118px;
+      right: 5vw;
+      z-index: 85;
+      width: min(300px, calc(100vw - 40px));
+      padding: 14px 16px 14px 18px;
+      border: 1px solid rgba(101, 215, 255, 0.38);
+      border-radius: 14px;
+      background: linear-gradient(150deg, rgba(10, 29, 45, 0.97), rgba(4, 12, 22, 0.98));
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      transform: translateX(18px);
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .menu-title-tip.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .menu-title-tip::before {
+      content: "小提示";
+      display: block;
+      margin-bottom: 4px;
+      color: #7e98ad;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .menu-title-tip p {
+      margin: 0;
+      color: #dcebfa;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .menu-title-tip-dot {
+      position: absolute;
+      left: -5px;
+      top: 20px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #65d7ff;
+      box-shadow: 0 0 12px rgba(101, 215, 255, 0.8);
+    }
+
+    /* ---------- menu row with achievements ---------- */
+    .menu-button-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .menu-button-row .menu-button {
+      min-height: 64px;
+      padding: 10px;
+      gap: 6px;
+    }
+
+    .menu-button-row .button-index,
+    .menu-button-row .button-arrow {
+      display: none;
+    }
+
+    .menu-button-row .button-label {
+      font-size: 12px;
+    }
+
+    .menu-button-row .button-label small {
+      font-size: 8px;
+      line-height: 1.3;
+    }
+
+    /* ---------- gallery roster layout ---------- */
+    .gallery-subtitle {
+      margin: 2px 0 0;
+      color: #8fa7bb;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .gallery-layout {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      gap: 14px;
+      width: min(1180px, 100%);
+      margin: 4px auto 0;
+      align-items: start;
+    }
+
+    .gallery-roster-wrap {
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid rgba(142, 182, 222, 0.16);
+      border-radius: 18px;
+      background: linear-gradient(150deg, rgba(9, 25, 39, 0.9), rgba(4, 12, 22, 0.95));
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .gallery-roster-heading {
+      margin: 0 0 8px;
+      color: #7e98ad;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .gallery-strip {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 560px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 2px;
+      cursor: default;
+      touch-action: pan-y;
+    }
+
+    .gallery-thumb {
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      height: 56px;
+      min-width: 0;
+      padding: 5px 7px;
+      border: 1px solid rgba(142, 182, 222, 0.13);
+      border-radius: 10px;
+      background: rgba(6, 17, 29, 0.6);
+      color: #8ea8bd;
+      font-family: var(--font);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+    }
+
+    .gallery-thumb:hover,
+    .gallery-thumb.is-active {
+      border-color: rgba(255, 209, 102, 0.5);
+      background: rgba(80, 59, 20, 0.3);
+      color: #ffe39a;
+    }
+
+    .gallery-thumb-index {
+      flex: 0 0 34px;
+      color: #7e98ad;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .gallery-thumb-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      color: #dcebfa;
+      font-size: 12px;
+      font-weight: 800;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .gallery-thumb-visual {
+      display: flex;
+      flex: 0 0 44px;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      overflow: hidden;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .gallery-thumb-ball {
+      width: 34px;
+      height: 34px;
+      font-size: 13px;
+    }
+
+    .gallery-thumb b,
+    .gallery-thumb small {
+      display: none;
+    }
+
+    .gallery-layout .gallery-viewer {
+      width: 100%;
+      margin: 0;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .gallery-layout .gallery-demo-panel {
+      grid-column: 1 / -1;
+    }
+
+    .gallery-layout .gallery-skill-panel {
+      max-height: 470px;
+    }
+
+    /* ---------- achievements ---------- */
+    .achievements-screen {
+      min-height: calc(100vh - 64px);
+    }
+
+    .achievement-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(760px, 100%);
+      margin: 6px auto 0;
+    }
+
+    .achievement-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 18px;
+      border: 1px solid rgba(142, 182, 222, 0.14);
+      border-radius: 14px;
+      background: rgba(6, 17, 29, 0.62);
+    }
+
+    .achievement-row.is-unlocked {
+      border-color: rgba(255, 209, 102, 0.42);
+      background: linear-gradient(135deg, rgba(80, 59, 20, 0.32), rgba(6, 17, 29, 0.72));
+    }
+
+    .achievement-copy {
+      min-width: 0;
+    }
+
+    .achievement-name {
+      display: block;
+      color: #dcebfa;
+      font-size: 15px;
+      font-weight: 950;
+    }
+
+    .achievement-desc {
+      margin: 4px 0 0;
+      color: #8fa7bb;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .achievement-state {
+      flex: 0 0 auto;
+      text-align: right;
+      color: #5e788e;
+      font-size: 9px;
+    }
+
+    .achievement-state b {
+      display: block;
+      color: #7e98ad;
+      font-size: 11px;
+    }
+
+    .achievement-row.is-unlocked .achievement-state b {
+      color: #ffe39a;
+    }
+
+    .achievement-state time {
+      display: block;
+      margin-top: 2px;
+      color: #6b8499;
+      font-size: 9px;
+    }
+
+    .achievement-footnote {
+      margin: 12px 0 0;
+      color: #536c81;
+      font-size: 9px;
+      text-align: center;
+    }
+
+    .achievement-toast {
+      position: fixed;
+      right: 18px;
+      bottom: 24px;
+      z-index: 95;
+      width: min(330px, calc(100vw - 36px));
+      padding: 13px 16px;
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(58, 44, 14, 0.97), rgba(8, 18, 30, 0.98));
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateX(calc(100% + 30px));
+      pointer-events: none;
+      transition: transform 260ms ease, opacity 260ms ease;
+    }
+
+    .achievement-toast.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .achievement-toast-kicker {
+      margin: 0 0 4px;
+      color: #ffd166;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .achievement-toast b {
+      display: block;
+      color: #fff3c3;
+      font-size: 15px;
+      font-weight: 950;
+    }
+
+    .achievement-toast span {
+      display: block;
+      margin-top: 3px;
+      color: #c7b58a;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .gallery-swipe-hint {
+      display: none;
+      margin: 10px 0 0;
+      color: #7e98ad;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .gallery-swipe-hint {
+        display: block;
+      }
+
+      .gallery-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .gallery-strip {
+        flex-direction: row;
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+
+      .gallery-thumb {
+        flex: 0 0 190px;
+        width: 190px;
+      }
+
+      .gallery-layout .gallery-viewer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .gallery-layout .gallery-demo-panel {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .menu-title-tip {
+        top: 92px;
+        right: 16px;
+      }
+
+      .achievement-row {
+        align-items: flex-start;
+      }
+    }
+
   </style>
 </head>
 <body class="intro-mode" data-screen="intro">
@@ -8621,7 +9013,7 @@
     <!-- ---------- Main menu ---------- -->
     <section class="screen menu-screen is-active" data-screen="menu" aria-labelledby="menuTitle">
       <header class="menu-topbar">
-        <h1 class="menu-title" id="menuTitle">
+        <h1 class="menu-title" id="menuTitle" role="button" tabindex="0" aria-label="点击标题互动">
           <span class="menu-title-beat">
             <span class="menu-title-kicker">G304</span>
             <span class="menu-title-main">大乱斗</span>
@@ -8629,9 +9021,14 @@
         </h1>
       </header>
 
+      <div class="menu-title-tip" id="menuTitleTip" aria-hidden="true">
+        <span class="menu-title-tip-dot" aria-hidden="true"></span>
+        <p>你知道吗，其实设定上我是能互动的……</p>
+      </div>
+
       <div class="menu-main">
         <div class="menu-hero">
-          <p class="eyebrow">Eighteen Fighters · One Arena</p>
+          <p class="eyebrow">Twenty-Two Fighters · One Arena</p>
           <p class="menu-subtitle">即刻开始，观看G304的神人大乱斗。<br>选择角色，立即开战！</p>
 
           <nav class="menu-actions" aria-label="主菜单">
@@ -8644,24 +9041,29 @@
             <div class="menu-button-row">
               <button type="button" class="menu-button" data-go="gallery">
                 <span class="button-index">02</span>
-                <span class="button-label">人物图鉴<small>查看十八名角色</small></span>
+                <span class="button-label">G304花名册<small>群众毕至，神人咸集</small></span>
+                <span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="menu-button" data-go="achievements">
+                <span class="button-index">03</span>
+                <span class="button-label">成就<small>解锁你的高光时刻</small></span>
                 <span class="button-arrow" aria-hidden="true">→</span>
               </button>
               <button type="button" class="menu-button" data-go="settings">
-                <span class="button-index">03</span>
+                <span class="button-index">04</span>
                 <span class="button-label">设置<small>画面与速度</small></span>
                 <span class="button-arrow" aria-hidden="true">→</span>
               </button>
             </div>
 
             <button type="button" class="menu-button exit" id="exitButton">
-              <span class="button-index">04</span>
+              <span class="button-index">05</span>
               <span class="button-label">退出</span>
               <span class="button-arrow" aria-hidden="true">↗</span>
             </button>
           </nav>
 
-          <p class="menu-note"><i aria-hidden="true"></i>当前版本：18 名角色 / 主动技能 / 被动机制 / 自动战斗</p>
+          <p class="menu-note"><i aria-hidden="true"></i>当前版本：22 名角色 / 主动技能 / 被动机制 / 自动战斗</p>
         </div>
 
         <aside class="menu-art" aria-hidden="true">
@@ -8693,7 +9095,7 @@
           <button type="button" class="menu-tool" id="shopButton">商店 <span id="menuCoins">0</span></button>
           <button type="button" class="menu-tool bgm-switch" id="bgmSwitch" title="打开主界面音乐小窗">♪ BGM 1/5</button>
           <button type="button" class="menu-tool bgm-volume" id="bgmVolume" title="切换主界面音乐音量">音量 高</button>
-          <span class="menu-version">v1.1</span>
+          <span class="menu-version">v1.2</span>
           <div class="bgm-mini" id="bgmMini" hidden>
             <p class="eyebrow">Now Playing</p>
             <strong id="bgmMiniTitle">主界面音乐</strong>
@@ -8738,7 +9140,7 @@
             </span>
             <span class="mode-info">
               <strong class="mode-title">神人大乱斗</strong>
-              <span class="mode-desc">十八名角色，1000 生命，自动弹跳并自动释放技能。可进入单人对战或 2v2 / 3v3 / 4v4 红蓝队伍战；击破对方，或 180 秒后剩余生命更高者获胜。</span>
+              <span class="mode-desc">二十二名角色，1000 生命，自动弹跳并自动释放技能。可进入单人对战或 2v2 / 3v3 / 4v4 红蓝队伍战；击破对方，或 180 秒后剩余生命更高者获胜。</span>
               <span class="mode-cta">进入模式 <b aria-hidden="true">→</b></span>
             </span>
           </button>
@@ -9259,7 +9661,8 @@
         </button>
         <div class="screen-heading">
           <p class="eyebrow">Fighter Archive</p>
-          <h2 id="galleryTitle">人物图鉴</h2>
+          <h2 id="galleryTitle">G304花名册</h2>
+          <p class="gallery-subtitle">群众毕至，神人咸集。</p>
         </div>
         <div class="gallery-filters" id="galleryFilters" role="group" aria-label="角色分类">
           <button type="button" data-gallery-filter="all" class="is-active">全部</button>
@@ -9268,30 +9671,49 @@
         </div>
       </header>
 
-      <div class="gallery-viewer">
-        <aside class="gallery-skill-panel" id="gallerySkillPanel" aria-label="角色技能"></aside>
-        <section class="gallery-portrait-panel" id="galleryPortrait" aria-label="角色立绘"></section>
-        <section class="gallery-demo-panel" aria-label="角色技能实战演示">
-          <div class="gallery-demo-head">
-            <span>实战演示</span>
-            <div class="gallery-demo-kinds" role="group" aria-label="演示类型">
-              <button type="button" data-gallery-demo="active" class="is-active">主动</button>
-              <button type="button" data-gallery-demo="passive">被动</button>
+      <div class="gallery-layout">
+        <aside class="gallery-roster-wrap" aria-label="角色列表">
+          <p class="gallery-roster-heading">Fighter Index</p>
+          <div class="gallery-strip" id="galleryStrip" aria-label="角色列表"></div>
+        </aside>
+
+        <div class="gallery-viewer">
+          <aside class="gallery-skill-panel" id="gallerySkillPanel" aria-label="角色技能"></aside>
+          <section class="gallery-portrait-panel" id="galleryPortrait" aria-label="角色立绘"></section>
+          <section class="gallery-demo-panel" aria-label="角色技能实战演示">
+            <div class="gallery-demo-head">
+              <span>实战演示</span>
+              <div class="gallery-demo-kinds" role="group" aria-label="演示类型">
+                <button type="button" data-gallery-demo="active" class="is-active">主动</button>
+                <button type="button" data-gallery-demo="passive">被动</button>
+              </div>
+              <b id="galleryDemoType">投掷物类</b>
             </div>
-            <b id="galleryDemoType">投掷物类</b>
-          </div>
-          <div class="gallery-demo-frame">
-            <canvas id="galleryDemoCanvas" width="600" height="360" aria-label="角色与无限血量黑色小球的技能演示"></canvas>
-          </div>
-          <p class="gallery-demo-caption" id="galleryDemoCaption"></p>
-        </section>
+            <div class="gallery-demo-frame">
+              <canvas id="galleryDemoCanvas" width="600" height="360" aria-label="角色与无限血量黑色小球的技能演示"></canvas>
+            </div>
+            <p class="gallery-demo-caption" id="galleryDemoCaption"></p>
+          </section>
+        </div>
       </div>
 
-      <div class="gallery-strip-wrap">
-        <div class="gallery-strip" id="galleryStrip" aria-label="左右滑动切换角色"></div>
-      </div>
+      <p class="gallery-swipe-hint">← 左右滑动上方立绘切换角色 →</p>
+      <p class="gallery-footnote">点击左侧角色条切换角色；右侧演示中的黑色小球血量无限，技能循环释放。</p>
+    </section>
 
-      <p class="gallery-footnote">左右滑动下方角色条切换角色；右侧演示中的黑色小球血量无限，技能循环释放。</p>
+    <!-- ---------- Achievements ---------- -->
+    <section class="screen achievements-screen" data-screen="achievements" aria-labelledby="achievementsTitle">
+      <header class="screen-topbar">
+        <button type="button" class="back-button" data-go="menu">
+          <span class="back-arrow" aria-hidden="true">←</span>主界面
+        </button>
+        <div class="screen-heading">
+          <p class="eyebrow">Achievements</p>
+          <h2 id="achievementsTitle">成就</h2>
+        </div>
+      </header>
+      <div class="achievement-list" id="achievementList" aria-live="polite"></div>
+      <p class="achievement-footnote">每个成就仅能解锁一次，解锁记录会保留在本机。</p>
     </section>
 
     <!-- ---------- Ninja mode hub ---------- -->
@@ -9633,7 +10055,13 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <div class="achievement-toast" id="achievementToast" role="status" aria-live="polite">
+    <p class="achievement-toast-kicker">你解锁了一个成就！</p>
+    <b id="achievementToastName"></b>
+    <span id="achievementToastDesc"></span>
+  </div>
+
   <div class="scene-transition" id="sceneTransition" aria-hidden="true"></div>
-  <script src="game.js?v=20261122o"></script>
+  <script src="game.js?v=20261129o"></script>
 </body>
 </html>
