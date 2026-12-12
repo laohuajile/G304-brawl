@@ -74,7 +74,7 @@
       active: {
         name: "地漏",
         cooldown: 12,
-        short: "随机放置或投出两个地漏：放置的地漏触发一次即消失、8 秒后自动消失，每个 100 伤害并附加 4 秒流血；投出的地漏 100 伤害、无流血。",
+        short: "随机放置或投出两个地漏：放置的地漏触发一次即消失、11 秒后自动消失，每个 100 伤害并附加 4 秒流血；投出的地漏 100 伤害、无流血。",
         hud: "地漏 · 放置/投掷"
       },
       passive: {
@@ -222,8 +222,8 @@
       summary: "围绕自身布置会射击的士兵，残血时用金圆券补充兵力。",
       active: {
         name: "反攻大陆",
-        cooldown: 20,
-        short: "3.5 秒内分两次在自身周围布置士兵🥶；士兵围绕老蒋，每个 30 血，每 5 秒发射 15 伤害子弹，并替老蒋承担 15% 伤害；最多同时存在 4 个。",
+        cooldown: 18,
+        short: "3.5 秒内分两次在自身周围布置士兵🥶；士兵围绕老蒋，每个 30 血，每 5 秒发射 40 伤害子弹，并替老蒋承担 15% 伤害；最多同时存在 5 个。",
         hud: "布置士兵"
       },
       passive: {
@@ -346,7 +346,7 @@
       active: {
         name: "绿色性侵",
         cooldown: 13,
-        short: "锁定 1 秒后 0.8 秒冲向对手，命中后双方停下，ZC 前后小幅度移动 3 次、每次 50 伤害；结束时将对手顶飞，对手 5 秒内由高速逐渐减速，期间撞墙每次 -50 生命。",
+        short: "锁定 1 秒后 0.8 秒冲向对手，命中后双方停下，ZC 前后小幅度移动 3 次、每次 50 伤害；结束时将对手顶飞，对手 5 秒内由高速逐渐减速，期间撞墙每次 -25 生命。",
         hud: "锁1s → 冲撞 → 3次50"
       },
       passive: {
@@ -1401,7 +1401,7 @@
     if (savedVolume === "low" || savedVolume === "high") {
       musicState.menuVolume = savedVolume;
     }
-  } catch {
+  } catch (error) {
     // Keep the default high volume.
   }
 
@@ -1449,7 +1449,7 @@
     musicState.menuIndex = (musicState.menuIndex + delta + MUSIC_FILES.menu.length) % MUSIC_FILES.menu.length;
     try {
       window.localStorage.setItem(MENU_TRACK_KEY, String(musicState.menuIndex));
-    } catch {
+    } catch (error) {
       // Optional persistence.
     }
     setMusicLabel();
@@ -1567,7 +1567,7 @@
           gain.gain.value = 2.8;
           source.connect(gain);
           gain.connect(boostContext.destination);
-        } catch {
+        } catch (error) {
           // Fall back to the element's normal volume if Web Audio routing is unavailable.
         }
       }
@@ -1605,7 +1605,7 @@
         countdownBoostContext.resume().catch(() => {});
       }
       return countdownBoostContext;
-    } catch {
+    } catch (error) {
       return null;
     }
   }
@@ -1788,7 +1788,7 @@
     musicState.menuIndex = nextIndex;
     try {
       window.localStorage.setItem(MENU_TRACK_KEY, String(musicState.menuIndex));
-    } catch {
+    } catch (error) {
       // Ignore storage failures.
     }
     setMusicLabel();
@@ -1813,7 +1813,7 @@
     musicState.menuVolume = musicState.menuVolume === "high" ? "low" : "high";
     try {
       window.localStorage.setItem(MENU_VOLUME_KEY, musicState.menuVolume);
-    } catch {
+    } catch (error) {
       // Ignore storage failures.
     }
     setMusicLabel();
@@ -1919,7 +1919,7 @@
       audioState.master = master;
       audioState.noise = noise;
       return true;
-    } catch {
+    } catch (error) {
       return false;
     }
   }
@@ -2283,7 +2283,7 @@
     try {
       const raw = Number(window.localStorage.getItem(BET_KEY));
       betState.coins = Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : 0;
-    } catch {
+    } catch (error) {
       betState.coins = 0;
     }
     updateCoinDisplays();
@@ -2292,7 +2292,7 @@
   function saveBetCoins() {
     try {
       window.localStorage.setItem(BET_KEY, String(betState.coins));
-    } catch {
+    } catch (error) {
       // Coins remain usable for this session.
     }
   }
@@ -2303,7 +2303,7 @@
       if (SHOP_ITEMS.some((item) => item.id === saved.skin)) {
         shopState.skin = saved.skin;
       }
-    } catch {
+    } catch (error) {
       shopState.skin = "default";
     }
     applyShopSkin();
@@ -2312,7 +2312,7 @@
   function saveShop() {
     try {
       window.localStorage.setItem(SHOP_KEY, JSON.stringify(shopState));
-    } catch {
+    } catch (error) {
       // Optional persistence.
     }
   }
@@ -2468,11 +2468,11 @@
       <section>
         <h3>2. 角色调整</h3>
         <ul>
-          <li>鸡哥：地漏伤害改为 100，放置的地漏 8 秒后消失。</li>
+          <li>鸡哥：地漏伤害改为 100，放置的地漏 11 秒后消失。</li>
           <li>扔子：跳绳不再闪避技能，改为跳绳期间自身大幅加速。</li>
-          <li>老蒋：士兵无存在时间、上限 4 个，每个 30 血、每 5 秒发射 15 伤害子弹、替老蒋承担 15% 伤害；主动 CD 20 秒；被动「金圆券大放送」在生命低于 500 时消耗 20% 生命，立即 +3 士兵并回满全部士兵，CD 60 秒。</li>
+          <li>老蒋：士兵无存在时间、上限 5 个，每个 30 血、每 5 秒发射 40 伤害子弹、替老蒋承担 15% 伤害；主动 CD 18 秒；被动「金圆券大放送」在生命低于 500 时消耗 20% 生命，立即 +3 士兵并回满全部士兵，CD 60 秒。</li>
           <li>丁丁：主动 CD 15 秒；甲沟炎鞭腿从 125 起每次递减 25；触发后永久减速并每秒 -10 生命。</li>
-          <li>ZC：主动结束后顶飞对手，对手 5 秒内逐渐减速，撞墙 -50 生命。</li>
+          <li>ZC：主动结束后顶飞对手，对手 5 秒内逐渐减速，主动顶飞撞墙每次 -25 生命；被动甩飞撞墙仍为 -50 生命。</li>
           <li>赵吊：主动 CD 13 秒；肉丸碰壁 3 次后分裂，分裂体刷新存在时间。</li>
           <li>铸币：重做主动「三步上篮」与被动「上梁山去」；林冲状态长矛横斩每次 75 伤害。</li>
           <li>六斤：姥姥改为承担技能伤害的 30%，不再承担固定伤害；姥姥倒下后对手本局移速减慢。</li>
@@ -2663,7 +2663,7 @@
       if (typeof saved.skipIntro === "boolean") {
         settings.skipIntro = saved.skipIntro;
       }
-    } catch {
+    } catch (error) {
       // file:// or privacy modes may block storage; defaults still work.
     }
   }
@@ -2671,7 +2671,7 @@
   function saveSettings() {
     try {
       window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-    } catch {
+    } catch (error) {
       // Settings stay valid for this session.
     }
   }
@@ -2727,7 +2727,7 @@
       if (CHARACTER_MAP.has(saved[2])) {
         selectState.picks[2] = saved[2];
       }
-    } catch {
+    } catch (error) {
       // Keep defaults.
     }
   }
@@ -2735,7 +2735,7 @@
   function saveSelection() {
     try {
       window.localStorage.setItem(SELECTION_KEY, JSON.stringify(selectState.picks));
-    } catch {
+    } catch (error) {
       // Selection persistence is optional.
     }
   }
@@ -2973,7 +2973,7 @@
       if (Number.isFinite(saved) && saved > 0) {
         towerState.best = Math.floor(saved);
       }
-    } catch {
+    } catch (error) {
       // Local storage can be unavailable on file://.
     }
   }
@@ -3001,7 +3001,7 @@
           speed: Math.max(0, Math.min(1.8, Number(buffs.speed) || 0))
         }
       };
-    } catch {
+    } catch (error) {
       // Ignore corrupted or blocked saves.
     }
   }
@@ -3017,7 +3017,7 @@
     };
     try {
       window.localStorage.setItem(TOWER_RUN_KEY, JSON.stringify(towerState.savedRun));
-    } catch {
+    } catch (error) {
       // Progress still remains in memory for this session.
     }
   }
@@ -3026,7 +3026,7 @@
     towerState.savedRun = null;
     try {
       window.localStorage.removeItem(TOWER_RUN_KEY);
-    } catch {
+    } catch (error) {
       // Ignore storage failures.
     }
   }
@@ -3034,7 +3034,7 @@
   function saveTowerBest() {
     try {
       window.localStorage.setItem(TOWER_BEST_KEY, String(towerState.best));
-    } catch {
+    } catch (error) {
       // Best record still stays for this session.
     }
   }
@@ -6179,7 +6179,7 @@
     due.forEach((action) => {
       try {
         action.callback();
-      } catch {
+      } catch (error) {
         // A scheduled effect from a finished character should not break the battle.
       }
     });
@@ -6271,7 +6271,7 @@
       return;
     }
     const current = game.soldiers.filter((soldier) => soldier.hp > 0 && soldier.owner === fighter);
-    if (current.length >= 4) {
+    if (current.length >= 5) {
       const oldest = current[0];
       oldest.hp = 0;
       addFloatingText(oldest.x, oldest.y - 32, "士兵销毁", "#8fc8ff", 14, 0.9);
@@ -6689,7 +6689,7 @@
             x: clamp(fighter.x + randomBetween(-36, 36), FIELD.left + 18, FIELD.right - 18),
             y: clamp(fighter.y + randomBetween(-30, 30), FIELD.top + 18, FIELD.bottom - 18),
             radius: 26,
-            life: 8,
+            life: 11,
             hitCooldowns: {}
           });
           addFloatingText(fighter.x, fighter.y - 74, "地漏放置", fighter.char.light, 18, 1.0);
@@ -8447,6 +8447,7 @@
         target.zcFlungAngle = away;
         target.zcFlungTimer = 5;
         target.zcFlungSpeed = 780;
+        target.zcFlungWallDamage = 25;
         addFloatingText(target.x, target.y - 84, "顶飞！", "#c8ffd6", 20, 1.1);
         addShockwave(target.x, target.y, fighter.char.color, 82, 2.2);
         checkVictory();
@@ -8520,6 +8521,7 @@
       target.zcFlungAngle = away;
       target.zcFlungTimer = 5;
       target.zcFlungSpeed = 780;
+      target.zcFlungWallDamage = 50;
       target.slowTimer = Math.max(target.slowTimer, 10);
       target.slowFactor = Math.min(target.slowFactor, 0.55);
       target.skillCooldown += 2;
@@ -10445,8 +10447,9 @@
         bounced = true;
       }
       if (bounced) {
-        fighter.hp = Math.max(0, fighter.hp - 50);
-        addFloatingText(fighter.x, fighter.y - 60, "-50 撞墙", "#ff9c9c", 17, 0.9);
+        const wallDamage = fighter.zcFlungWallDamage || 50;
+        fighter.hp = Math.max(0, fighter.hp - wallDamage);
+        addFloatingText(fighter.x, fighter.y - 60, `-${wallDamage} 撞墙`, "#ff9c9c", 17, 0.9);
         addSparks(fighter.x, fighter.y, fighter.char.color, 8, 150);
         checkVictory();
       }
@@ -10528,7 +10531,7 @@
         originX: soldier.x,
         originY: soldier.y,
         offset: 24,
-        damage: 15,
+        damage: 40,
         radius: 7,
         fromActive: true,
         skill: "反攻大陆",
@@ -12953,7 +12956,7 @@
       if (window.AndroidOrientation && typeof window.AndroidOrientation.setLandscape === "function") {
         window.AndroidOrientation.setLandscape(true);
       }
-    } catch {
+    } catch (error) {
       // Native bridge is optional.
     }
     if (window.innerWidth > 900) {
@@ -12966,7 +12969,7 @@
       if (screen.orientation && typeof screen.orientation.lock === "function") {
         await screen.orientation.lock("landscape");
       }
-    } catch {
+    } catch (error) {
       // Mobile browsers may reject fullscreen/orientation lock; the rotate hint remains.
     }
   }
@@ -12976,14 +12979,14 @@
       if (window.AndroidOrientation && typeof window.AndroidOrientation.setLandscape === "function") {
         window.AndroidOrientation.setLandscape(false);
       }
-    } catch {
+    } catch (error) {
       // Native bridge is optional.
     }
     try {
       if (screen.orientation && typeof screen.orientation.unlock === "function") {
         screen.orientation.unlock();
       }
-    } catch {
+    } catch (error) {
       // Ignore unsupported orientation unlock.
     }
   }
@@ -14272,7 +14275,7 @@
     closeExitModal();
     try {
       window.close();
-    } catch {
+    } catch (error) {
       // Browsers usually block script closing a tab.
     }
     window.setTimeout(() => {
