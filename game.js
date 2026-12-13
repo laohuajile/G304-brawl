@@ -696,6 +696,18 @@
       grid: "rgba(226, 248, 255, 0.075)",
       accent: "#7ee0ff",
       watermark: "经典"
+    },
+    {
+      id: "dorm",
+      name: "宿舍",
+      tag: "DORM",
+      desc: "上下铺、书桌与行李箱，熄灯后的宿舍。",
+      fieldTop: "#4a3f63",
+      fieldMid: "#3a3150",
+      fieldBottom: "#2a243b",
+      grid: "rgba(255, 226, 186, 0.075)",
+      accent: "#ffd9a8",
+      watermark: "宿舍"
     }
   ];
   const MAP_MAP = new Map(MAPS.map((map) => [map.id, map]));
@@ -1071,6 +1083,8 @@
   };
   const ACHIEVEMENT_STORAGE_KEY = "g304-achievements-v1";
   const GALLERY_VIEWED_KEY = "g304-gallery-viewed-v1";
+  const ACHIEVEMENT_GILDED_KEY = "g304-achievement-gilded-v1";
+  const ACHIEVEMENT_STATS_KEY = "g304-achievement-stats-v1";
   const ACHIEVEMENTS = [
     {
       id: "first_open",
@@ -1096,14 +1110,93 @@
       id: "gallery_all",
       name: "开了！",
       desc: "进入G304花名册并查看了每一名角色。"
+    },
+    {
+      id: "veteran",
+      name: "资深玩家",
+      desc: "累计对局次数达到 100。"
+    },
+    {
+      id: "multi_done",
+      name: "一起大乱斗！",
+      desc: "完成一次任意人数的多人模式对局。"
+    },
+    {
+      id: "friendly_10",
+      name: "不是怎么老被炸呀！",
+      desc: "多人模式在开启友伤的情况下造成累计 10 次友伤。"
+    },
+    {
+      id: "last_stand",
+      name: "我还能蒸！",
+      desc: "多人模式下任意一方在只剩一人的情况下击败对方队伍（大于等于 2 人）并获得胜利。"
+    },
+    {
+      id: "ninja",
+      name: "火之意志",
+      desc: "打开火影单挑模式并进入训练场。"
+    },
+    {
+      id: "boss_win",
+      name: "苦行东南山",
+      desc: "在任意人数下击败一次蒋王博士。（镀层：没有人员倒下的情况下击败蒋王博士）"
+    },
+    {
+      id: "boss_3star",
+      name: "优势在我",
+      desc: "以三星评价通关蒋王博士 boss 战。"
+    },
+    {
+      id: "notice_30",
+      name: "你很认真嘛……",
+      desc: "在更新公告界面停留 30 秒。"
+    },
+    {
+      id: "low_hp_win",
+      name: "比白面能蒸",
+      desc: "1v1 模式下任意一方在小于 150 血的情况下击败对方。"
+    },
+    {
+      id: "jige_passive",
+      name: "味还中！",
+      desc: "使用鸡哥在受到致命伤害时触发被动技能。"
+    },
+    {
+      id: "xiaotou_max",
+      name: "我直接打你！",
+      desc: "使用肖头在被动残血增伤叠满的情况下击败对手。"
+    },
+    {
+      id: "tower_done",
+      name: "爬塔之路",
+      desc: "完成并结算一局爬塔挑战。"
+    },
+    {
+      id: "tower_10",
+      name: "爬塔新秀",
+      desc: "爬塔挑战累计通过 10 层。"
+    },
+    {
+      id: "tower_30",
+      name: "资深爬塔",
+      desc: "爬塔挑战累计通过 30 层。"
+    },
+    {
+      id: "tower_100",
+      name: "爬塔大师",
+      desc: "爬塔挑战累计通过 100 层。"
     }
   ];
   const ACHIEVEMENT_MAP = new Map(ACHIEVEMENTS.map((item) => [item.id, item]));
   const achievementState = {
     unlocked: loadAchievementUnlocks(),
     viewed: loadGalleryViewed(),
+    gilded: loadAchievementGilded(),
+    stats: loadAchievementStats(),
     toastTimer: 0
   };
+  let updateNoticeOpen = false;
+  let updateNoticeTimer = 0;
 
   function loadAchievementUnlocks() {
     try {
@@ -1139,6 +1232,94 @@
     } catch (error) {
       // ignore storage errors
     }
+  }
+
+  function loadAchievementGilded() {
+    try {
+      const raw = window.localStorage.getItem(ACHIEVEMENT_GILDED_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveAchievementGilded() {
+    try {
+      window.localStorage.setItem(ACHIEVEMENT_GILDED_KEY, JSON.stringify(achievementState.gilded));
+    } catch (error) {
+      // ignore storage errors
+    }
+  }
+
+  function loadAchievementStats() {
+    try {
+      const raw = window.localStorage.getItem(ACHIEVEMENT_STATS_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return {
+        matches: Math.max(0, Number(parsed.matches) || 0),
+        friendly: Math.max(0, Number(parsed.friendly) || 0),
+        towerFloors: Math.max(0, Number(parsed.towerFloors) || 0)
+      };
+    } catch (error) {
+      return { matches: 0, friendly: 0, towerFloors: 0 };
+    }
+  }
+
+  function saveAchievementStats() {
+    try {
+      window.localStorage.setItem(ACHIEVEMENT_STATS_KEY, JSON.stringify(achievementState.stats));
+    } catch (error) {
+      // ignore storage errors
+    }
+  }
+
+  function bumpAchievementStat(key, amount = 1) {
+    if (!key) {
+      return;
+    }
+    achievementState.stats[key] = Math.max(0, (achievementState.stats[key] || 0) + amount);
+    saveAchievementStats();
+    if (key === "matches" && achievementState.stats.matches >= 100) {
+      unlockAchievement("veteran");
+    }
+    if (key === "friendly" && achievementState.stats.friendly >= 10) {
+      unlockAchievement("friendly_10");
+    }
+    if (key === "towerFloors") {
+      if (achievementState.stats.towerFloors >= 10) {
+        unlockAchievement("tower_10");
+      }
+      if (achievementState.stats.towerFloors >= 30) {
+        unlockAchievement("tower_30");
+      }
+      if (achievementState.stats.towerFloors >= 100) {
+        unlockAchievement("tower_100");
+      }
+    }
+  }
+
+  function gildAchievement(id) {
+    const achievement = ACHIEVEMENT_MAP.get(id);
+    if (!achievement) {
+      return false;
+    }
+    const wasUnlocked = Boolean(achievementState.unlocked[id]);
+    if (!wasUnlocked) {
+      unlockAchievement(id);
+    }
+    if (achievementState.gilded[id]) {
+      return false;
+    }
+    achievementState.gilded[id] = Date.now();
+    saveAchievementGilded();
+    if (activeScreen === "achievements") {
+      renderAchievements();
+    }
+    if (wasUnlocked) {
+      showAchievementToast(achievement);
+    }
+    return true;
   }
 
   function formatAchievementTime(timestamp) {
@@ -1184,15 +1365,17 @@
     }
     achievementList.innerHTML = ACHIEVEMENTS.map((achievement) => {
       const unlockedAt = achievementState.unlocked[achievement.id];
+      const gildedAt = achievementState.gilded[achievement.id];
       return `
         <article class="achievement-row ${unlockedAt ? "is-unlocked" : ""}">
           <div class="achievement-copy">
-            <b class="achievement-name">${escapeHtml(achievement.name)}</b>
+            <b class="achievement-name">${escapeHtml(achievement.name)}${gildedAt ? '<span class="achievement-gilded">镀层</span>' : ""}</b>
             <p class="achievement-desc">${escapeHtml(achievement.desc)}</p>
           </div>
           <div class="achievement-state">
             <b>${unlockedAt ? "已解锁" : "未解锁"}</b>
             <time>${unlockedAt ? formatAchievementTime(unlockedAt) : "达成条件后解锁"}</time>
+            ${gildedAt ? `<time class="achievement-gilded-time">镀层 ${formatAchievementTime(gildedAt)}</time>` : ""}
           </div>
         </article>
       `;
@@ -1211,9 +1394,37 @@
   }
 
   function onMatchFinished() {
+    bumpAchievementStat("matches");
     unlockAchievement("match_done");
     if (settings.legacyProjectiles) {
       unlockAchievement("legacy_done");
+    }
+    if (game.mode === "multi") {
+      unlockAchievement("multi_done");
+      if (game.winnerTeam) {
+        const teamSize = teamFighters(game.winnerTeam).length;
+        const aliveCount = livingTeamFighters(game.winnerTeam).length;
+        if (teamSize >= 2 && aliveCount === 1) {
+          unlockAchievement("last_stand");
+        }
+      }
+    }
+    if (game.mode === "single" && game.winner && game.winner.hp < 150) {
+      unlockAchievement("low_hp_win");
+    }
+    if (game.mode === "boss" && game.winnerTeam === "red") {
+      unlockAchievement("boss_win");
+      const allAlive = teamFighters("red").every((fighter) => fighter.hp > 0);
+      if (allAlive) {
+        gildAchievement("boss_win");
+      }
+      const stars = game.elapsed <= 120 ? 3 : game.elapsed <= 150 ? 2 : game.elapsed <= 210 ? 1 : 0;
+      if (stars === 3) {
+        unlockAchievement("boss_3star");
+      }
+    }
+    if (game.winner && game.winner.char.id === "xiaotou" && (game.winner.lowHpStacks || 0) >= 4) {
+      unlockAchievement("xiaotou_max");
     }
   }
   const MULTI_DEFAULT_RED = ["jige", "rengzi", "liujin", "chougei"];
@@ -2271,6 +2482,8 @@
   }
 
   function closeInfoModal() {
+    updateNoticeOpen = false;
+    window.clearTimeout(updateNoticeTimer);
     infoModal.classList.remove("is-open");
     infoModal.setAttribute("aria-hidden", "true");
     if (!exitModal.classList.contains("is-open")
@@ -2452,17 +2665,27 @@
   }
 
   function openUpdateNotice() {
+    updateNoticeOpen = true;
+    window.clearTimeout(updateNoticeTimer);
+    updateNoticeTimer = window.setTimeout(() => {
+      if (updateNoticeOpen) {
+        unlockAchievement("notice_30");
+      }
+    }, 30000);
     openInfoModal("Update Notice", "更新公告", `
       <p class="update-lead">v1.2版本已更新，欢迎大家前来游玩！</p>
       <section>
         <h3>1. 新增内容</h3>
         <ul>
           <li>新增 4 名角色：少爷、机长、石头、厨师，角色总数达到 22 名。</li>
-          <li>新增成就系统：主菜单「成就」，5 个成就；解锁时右侧弹窗并播放「开始」音效，记录永久保存在本机。</li>
+          <li>新增成就系统：主菜单「成就」，共 20 个成就；解锁时右侧弹窗并播放「开始」音效，记录永久保存在本机。</li>
+          <li>新增资深玩家、多人友伤、多人残局翻盘、火影训练场、Boss 通关 / 三星 / 无伤镀层、公告停留、低血量取胜、鸡哥 / 肖头专属、爬塔累计等 15 个成就。</li>
           <li>主界面大标题可点击，右侧会弹出小提示「你知道吗，其实设定上我是能互动的……」。</li>
           <li>图鉴改版为「G304花名册」，副标题「群众毕至，神人咸集。」；左侧 401–422 角色长条，右侧显示原图鉴信息。</li>
           <li>手机端花名册支持左右滑动上方立绘切换角色。</li>
           <li>新增 Boss 战胜利过场：蒋王博士退回海峡、离场，随后白旗入场投降，并播放 Boss 战胜利音乐。</li>
+          <li>新增角色羁绊「B426」：多人模式中同一队伍同时包含鸡哥、扔子、鹿头、赵吊时，全队生命 +200、移速 +10%。</li>
+          <li>新增「宿舍」地图：宿舍风格装饰，以及鹿头「五块二」、鹿头 / 赵吊 / 鸡哥 / 扔子「死尸大赛」地图彩蛋。</li>
         </ul>
       </section>
       <section>
@@ -2558,6 +2781,8 @@
   }
 
   function openShop() {
+    updateNoticeOpen = false;
+    window.clearTimeout(updateNoticeTimer);
     const items = SHOP_ITEMS.map((item) => {
       const owned = item.id === shopState.skin;
       return `
@@ -2786,6 +3011,7 @@
       renderAchievements();
     }
     if (name === "ninja") {
+      unlockAchievement("ninja");
       lastFrame = performance.now();
       startNinjaTraining();
       requestAnimationFrame(() => {
@@ -2918,7 +3144,9 @@
         </button>
       `;
     }).join("");
-    countElement.textContent = `${list.filter(Boolean).length}/${multiState.size}`;
+    const filledIds = new Set(list.filter(Boolean));
+    const hasB426 = DORM_BOND_IDS.every((id) => filledIds.has(id));
+    countElement.textContent = `${list.filter(Boolean).length}/${multiState.size}${hasB426 ? " · B426" : ""}`;
   }
 
   function renderMultiSelect() {
@@ -4754,6 +4982,15 @@
       jumpRopeCooldown: 0,
       drainBuff: 0,
       lowHpStacks: 0,
+      dormWatchCooldown: 0,
+      dormWatchTimer: 0,
+      dormWatchHealTimer: 0,
+      dormWatchCompanion: false,
+      dormCorpseCooldown: 0,
+      dormCorpseTimer: 0,
+      dormCorpseHealTimer: 0,
+      dormCorpseResumed: false,
+      bondB426: false,
       squat: false,
       healTimer: 0,
       urineTimer: 0,
@@ -5623,6 +5860,48 @@
     updateStatus();
   }
 
+  const DORM_BOND_IDS = ["jige", "rengzi", "lutou", "zhaodiao"];
+  const DORM_CORPSE_IDS = new Set(["lutou", "zhaodiao", "jige", "rengzi"]);
+
+  function applyCharacterBonds() {
+    if (game.mode !== "multi") {
+      return;
+    }
+    for (const teamId of ["red", "blue"]) {
+      const team = game.fighters.filter((fighter) => fighter.teamId === teamId);
+      const ids = new Set(team.map((fighter) => fighter.char.id));
+      if (!DORM_BOND_IDS.every((id) => ids.has(id))) {
+        continue;
+      }
+      for (const fighter of team) {
+        fighter.maxHp += 200;
+        fighter.hp += 200;
+        fighter.speedMul = (fighter.speedMul || 1) * 1.1;
+        fighter.bondB426 = true;
+        addFloatingText(fighter.x, fighter.y - 100, "B426", "#9dffc0", 18, 1.2);
+      }
+      addSkillBanner("B426 羁绊", "#9dffc0", 1);
+    }
+  }
+
+  function initDormMechanics() {
+    game.dormCorpse = null;
+    if (!game.map || game.map.id !== "dorm") {
+      return;
+    }
+    for (const fighter of game.fighters) {
+      if (fighter.char.id === "lutou") {
+        fighter.dormWatchCooldown = 3;
+      }
+    }
+    const corpseFighters = game.fighters.filter((fighter) => DORM_CORPSE_IDS.has(fighter.char.id));
+    if (corpseFighters.length >= 2) {
+      for (const fighter of corpseFighters) {
+        fighter.dormCorpseCooldown = 3;
+      }
+    }
+  }
+
   function resetBattle() {
     applyWorldDimensions(true);
     game.fighters = [];
@@ -5773,6 +6052,8 @@
       fighter.mapKickCooldown = 0;
       fighter.entranceVisible = true;
     }
+    applyCharacterBonds();
+    initDormMechanics();
     hideBattleResult();
     resetBettingState();
     resultBet.textContent = "";
@@ -6259,7 +6540,9 @@
       && fighter.stunTimer <= 0
       && fighter.silenceTimer <= 0
       && fighter.laughTimer <= 0
-      && fighter.dogBiteTimer <= 0;
+      && fighter.dogBiteTimer <= 0
+      && fighter.dormWatchTimer <= 0
+      && fighter.dormCorpseTimer <= 0;
   }
 
   function addStatusText(fighter, text, color) {
@@ -9239,6 +9522,9 @@
     }
     const damage = Math.max(0, Math.round(amount));
     if (friendly && game.friendlyFire) {
+      if (game.mode === "multi") {
+        bumpAchievementStat("friendly");
+      }
       playFriendlyFireSound();
     }
     soldier.hp = Math.max(0, soldier.hp - damage);
@@ -9334,6 +9620,9 @@
       target.passiveCooldown = passiveCooldownFor(target, 25);
       target.drainBuff += 50;
       target.hitFlash = 0.7;
+      if (rawDamage >= target.hp) {
+        unlockAchievement("jige_passive");
+      }
       addFloatingText(target.x, target.y - 76, "味还中！", target.char.light, 27, 1.2);
       addShockwave(target.x, target.y, target.char.color, 86, 2.5);
       addSparks(target.x, target.y, target.char.color, 14, 180);
@@ -10147,6 +10436,11 @@
       fighter.vy = 0;
     }
 
+    if (fighter.dormWatchTimer > 0 || fighter.dormCorpseTimer > 0) {
+      fighter.vx = 0;
+      fighter.vy = 0;
+    }
+
     if (fighter.shaoyeShakeTimer > 0) {
       fighter.shaoyeShakeTimer = Math.max(0, fighter.shaoyeShakeTimer - delta);
       fighter.vx = 0;
@@ -10880,6 +11174,153 @@
     onMatchFinished();
   }
 
+  function startDormCorpseEvent(participants) {
+    if (!participants || participants.length < 2) {
+      return;
+    }
+    game.dormCorpse = { active: true, participants, finished: [] };
+    addSkillBanner("死尸大赛", "#c9ffe0", 1);
+    for (const fighter of participants) {
+      fighter.dormCorpseTimer = randomBetween(1, 10);
+      fighter.dormCorpseHealTimer = 2;
+      fighter.dormCorpseResumed = false;
+      fighter.dormCorpseCooldown = 70;
+      fighter.vx = 0;
+      fighter.vy = 0;
+      addFloatingText(fighter.x, fighter.y - 92, "死尸大赛！", "#c9ffe0", 17, 1.2);
+    }
+  }
+
+  function updateDormMechanics(delta) {
+    if (!game.map || game.map.id !== "dorm") {
+      return;
+    }
+    for (const fighter of game.fighters) {
+      if (fighter.hp <= 0) {
+        continue;
+      }
+      if (fighter.char.id === "lutou") {
+        if (fighter.dormWatchTimer > 0) {
+          fighter.dormWatchTimer = Math.max(0, fighter.dormWatchTimer - delta);
+          fighter.vx = 0;
+          fighter.vy = 0;
+          fighter.dormWatchHealTimer -= delta;
+          if (fighter.dormWatchHealTimer <= 0) {
+            fighter.dormWatchHealTimer += 1;
+            const healed = Math.min(25, fighter.maxHp - fighter.hp);
+            fighter.hp += healed;
+            addFloatingText(fighter.x, fighter.y - 72, `+${healed} 五块二`, "#ffe6a7", 15, 0.8);
+          }
+          if (fighter.dormWatchTimer <= 0) {
+            addFloatingText(fighter.x, fighter.y - 92, "看完了", "#ffe6a7", 16, 1.0);
+          }
+        } else {
+          if (fighter.dormWatchCooldown > 0) {
+            fighter.dormWatchCooldown = Math.max(0, fighter.dormWatchCooldown - delta);
+          }
+          if (fighter.dormWatchCooldown <= 0
+            && fighter.stunTimer <= 0
+            && !fighter.dash
+            && !fighter.whip
+            && fighter.laughTimer <= 0
+            && fighter.dogBiteTimer <= 0) {
+            fighter.dormWatchTimer = 4;
+            fighter.dormWatchHealTimer = 1;
+            fighter.dormWatchCooldown = 30;
+            fighter.vx = 0;
+            fighter.vy = 0;
+            addFloatingText(fighter.x, fighter.y - 92, "五块二…", "#ffe6a7", 18, 1.2);
+            addShockwave(fighter.x, fighter.y, "#ffd9a8", 50, 1.5);
+          }
+        }
+      }
+    }
+
+    const watching = game.fighters.filter((fighter) => (
+      fighter.char.id === "lutou" && fighter.hp > 0 && fighter.dormWatchTimer > 0
+    ));
+    for (const fighter of game.fighters) {
+      if (fighter.char.id !== "laojiang" || fighter.hp <= 0) {
+        continue;
+      }
+      const near = watching.find((watcher) => Math.hypot(watcher.x - fighter.x, watcher.y - fighter.y) <= 160);
+      if (near) {
+        fighter.vx = 0;
+        fighter.vy = 0;
+        if (!fighter.dormWatchCompanion) {
+          fighter.dormWatchCompanion = true;
+          addFloatingText(fighter.x, fighter.y - 96, "鹿头我看看你手表的五块二！", "#ffe6a7", 16, 1.4);
+        }
+      } else {
+        fighter.dormWatchCompanion = false;
+      }
+    }
+
+    const candidates = game.fighters.filter((fighter) => DORM_CORPSE_IDS.has(fighter.char.id));
+    const active = game.dormCorpse;
+    if (!active || !active.active) {
+      const ready = candidates.filter((fighter) => fighter.hp > 0 && fighter.dormCorpseCooldown <= 0);
+      if (ready.length >= 2) {
+        startDormCorpseEvent(candidates.filter((fighter) => fighter.hp > 0));
+        return;
+      }
+      for (const fighter of candidates) {
+        if (fighter.hp > 0) {
+          fighter.dormCorpseCooldown = Math.max(0, fighter.dormCorpseCooldown - delta);
+        }
+      }
+      return;
+    }
+
+    for (const fighter of active.participants) {
+      if (!fighter) {
+        continue;
+      }
+      if (fighter.hp <= 0) {
+        if (!fighter.dormCorpseResumed) {
+          fighter.dormCorpseResumed = true;
+          active.finished.push(fighter);
+        }
+        continue;
+      }
+      if (fighter.dormCorpseTimer > 0) {
+        fighter.dormCorpseTimer = Math.max(0, fighter.dormCorpseTimer - delta);
+        fighter.vx = 0;
+        fighter.vy = 0;
+        fighter.dormCorpseHealTimer -= delta;
+        if (fighter.dormCorpseHealTimer <= 0) {
+          fighter.dormCorpseHealTimer += 2;
+          const healed = Math.min(50, fighter.maxHp - fighter.hp);
+          fighter.hp += healed;
+          addFloatingText(fighter.x, fighter.y - 72, `+${healed} 死尸大赛`, "#c9ffe0", 15, 0.8);
+        }
+        if (fighter.dormCorpseTimer <= 0 && !fighter.dormCorpseResumed) {
+          fighter.dormCorpseResumed = true;
+          active.finished.push(fighter);
+        }
+      }
+    }
+
+    if (active.finished.length >= active.participants.length) {
+      const last = active.finished[active.finished.length - 1];
+      for (const fighter of active.participants) {
+        if (!fighter) {
+          continue;
+        }
+        if (fighter === last) {
+          addFloatingText(fighter.x, fighter.y - 100, "我去56了！", "#ffffff", 21, 1.5);
+        } else {
+          addFloatingText(fighter.x, fighter.y - 96, "哈哈哈哈哈！", "#ffe066", 18, 1.2);
+        }
+        fighter.skillCooldown = Math.max(0, fighter.skillCooldown - 2);
+        fighter.dormCorpseCooldown = 70;
+      }
+      playLaughSound();
+      active.active = false;
+      game.dormCorpse = null;
+    }
+  }
+
   function updateSpecialCharacters(delta) {
     for (const fighter of game.fighters) {
       if (!fighter) {
@@ -11144,6 +11585,7 @@
     }
 
     updateSpecialCharacters(delta);
+    updateDormMechanics(delta);
     if (game.mode === "boss") {
       updateBoss(delta);
     }
@@ -11183,6 +11625,7 @@
     game.resultShown = true;
     if (game.winnerTeam === "red") {
       const cleared = towerState.floor;
+      bumpAchievementStat("towerFloors");
       updateTowerBest(cleared);
       towerState.pendingUpgrade = true;
       towerState.choices = [];
@@ -11194,6 +11637,7 @@
   }
 
   function endTowerRun(clearedFloors) {
+    unlockAchievement("tower_done");
     towerState.runActive = false;
     towerState.pendingUpgrade = false;
     towerState.choices = [];
@@ -11486,6 +11930,63 @@
         ctx.lineTo(FIELD.right, y);
         ctx.stroke();
       }
+    } else if (map.id === "dorm") {
+      // 上下铺
+      ctx.fillStyle = "rgba(255, 224, 184, 0.12)";
+      ctx.strokeStyle = "rgba(255, 224, 184, 0.28)";
+      ctx.lineWidth = 2;
+      for (let side = 0; side < 2; side += 1) {
+        const x = side === 0 ? FIELD.left + 54 : FIELD.right - 254;
+        const y = FIELD.top + 76;
+        ctx.fillRect(x, y, 200, 116);
+        ctx.strokeRect(x, y, 200, 116);
+        ctx.fillStyle = "rgba(255, 241, 214, 0.22)";
+        ctx.fillRect(x + 12, y + 12, 46, 24);
+        ctx.fillRect(x + 12, y + 66, 46, 24);
+        ctx.fillStyle = "rgba(255, 224, 184, 0.12)";
+        // 梯子
+        ctx.strokeStyle = "rgba(255, 224, 184, 0.2)";
+        ctx.beginPath();
+        ctx.moveTo(x + 178, y + 8);
+        ctx.lineTo(x + 178, y + 108);
+        ctx.moveTo(x + 192, y + 8);
+        ctx.lineTo(x + 192, y + 108);
+        for (let rung = 0; rung < 4; rung += 1) {
+          ctx.moveTo(x + 178, y + 18 + rung * 24);
+          ctx.lineTo(x + 192, y + 18 + rung * 24);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(255, 224, 184, 0.28)";
+      }
+      // 书桌与书
+      const deskX = WORLD.width / 2 - 90;
+      const deskY = FIELD.bottom - 96;
+      ctx.fillStyle = "rgba(255, 224, 184, 0.13)";
+      ctx.fillRect(deskX, deskY, 180, 10);
+      ctx.fillRect(deskX + 8, deskY + 10, 8, 42);
+      ctx.fillRect(deskX + 164, deskY + 10, 8, 42);
+      ctx.fillStyle = "rgba(255, 241, 214, 0.18)";
+      ctx.fillRect(deskX + 38, deskY - 14, 18, 14);
+      ctx.fillRect(deskX + 60, deskY - 10, 14, 10);
+      ctx.fillRect(deskX + 80, deskY - 18, 18, 18);
+      // 吊灯
+      for (let light = 0; light < 3; light += 1) {
+        const lx = FIELD.left + 220 + light * 280;
+        ctx.strokeStyle = "rgba(255, 224, 184, 0.14)";
+        ctx.beginPath();
+        ctx.moveTo(lx, FIELD.top);
+        ctx.lineTo(lx, FIELD.top + 34);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(lx, FIELD.top + 40, 7, 0, TAU);
+        ctx.fillStyle = "rgba(255, 230, 160, 0.4)";
+        ctx.fill();
+      }
+      ctx.globalAlpha = 0.12;
+      ctx.fillStyle = "#ffe3b8";
+      ctx.font = `800 16px ${FONT}`;
+      ctx.textAlign = "center";
+      ctx.fillText("熄灯后不要打架", WORLD.width / 2, FIELD.top + 44);
     } else {
       // 经典地图：中心徽记
       ctx.globalAlpha = 0.1;
@@ -11635,6 +12136,48 @@
         ctx.fillText(`缓冲 ${dog.buffer.toFixed(1)}s`, dog.x, dog.y - 26);
       }
       ctx.restore();
+    }
+  }
+
+  function drawDormEffects() {
+    for (const fighter of game.fighters) {
+      if (fighter.entranceVisible === false || fighter.hp <= 0) {
+        continue;
+      }
+      if (fighter.bondB426) {
+        ctx.save();
+        ctx.font = `900 10px ${FONT}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#9dffc0";
+        ctx.fillText("B426", fighter.x, fighter.y - 78);
+        ctx.restore();
+      }
+      if (!game.map || game.map.id !== "dorm") {
+        continue;
+      }
+      if (fighter.dormWatchTimer > 0) {
+        ctx.save();
+        ctx.font = '22px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("⌚", fighter.x, fighter.y - 88);
+        ctx.font = `800 9px ${FONT}`;
+        ctx.fillStyle = "#ffe6a7";
+        ctx.fillText("五块二", fighter.x, fighter.y - 70);
+        ctx.restore();
+      }
+      if (fighter.dormCorpseTimer > 0) {
+        ctx.save();
+        ctx.font = '22px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("💀", fighter.x, fighter.y - 88);
+        ctx.font = `800 9px ${FONT}`;
+        ctx.fillStyle = "#c9ffe0";
+        ctx.fillText("死尸大赛", fighter.x, fighter.y - 70);
+        ctx.restore();
+      }
     }
   }
 
@@ -12756,6 +13299,8 @@
         drawFighter(fighter);
       }
     }
+
+    drawDormEffects();
 
     if (game.bossVictory && game.bossVictory.active) {
       drawBossVictoryFlag();
