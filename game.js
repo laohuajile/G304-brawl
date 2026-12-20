@@ -223,7 +223,7 @@
       active: {
         name: "反攻大陆",
         cooldown: 18,
-        short: "3.5 秒内分两次在自身周围布置士兵🥶；士兵围绕老蒋，每个 30 血，每 5 秒发射 40 伤害子弹，并替老蒋承担 15% 伤害；最多同时存在 5 个。",
+        short: "3.5 秒内分两次在自身周围布置士兵🥶；士兵围绕老蒋，每个 30 血，每 5 秒发射 40 伤害子弹，并替老蒋承担 15% 伤害；最多同时存在 4 个。",
         hud: "布置士兵"
       },
       passive: {
@@ -346,13 +346,13 @@
       active: {
         name: "绿色性侵",
         cooldown: 13,
-        short: "锁定 1 秒后 0.8 秒冲向对手，命中后双方停下，ZC 前后小幅度移动 3 次、每次 50 伤害；结束时将对手顶飞，对手 5 秒内由高速逐渐减速，期间撞墙每次 -25 生命。",
+        short: "锁定 1 秒后 0.8 秒冲向对手，命中后双方停下，ZC 前后小幅度移动 3 次、每次 50 伤害；结束时将对手顶飞，对手 5 秒内由高速逐渐减速，期间撞墙每次 -12.5 生命。",
         hud: "锁1s → 冲撞 → 3次50"
       },
       passive: {
         name: "飞天大旋转",
         cooldown: 24,
-        short: "被攻击时 50% 概率反击：锁定 1 秒后冲撞，抱起对手旋转 3 圈并甩飞；甩飞后 10 秒减速、主动 CD +2，甩飞瞬间高速移动并在 5 秒内衰减，期间撞墙每次 -50 生命。",
+        short: "被攻击时 50% 概率反击：锁定 1 秒后冲撞，抱起对手旋转 3 圈并甩飞；甩飞后 10 秒减速、主动 CD +2，甩飞瞬间高速移动并在 5 秒内衰减，期间撞墙每次 -25 生命。",
         hud: "受击50%旋转"
       }
     },
@@ -418,14 +418,14 @@
       active: {
         name: "三步上篮",
         cooldown: 13,
-        short: "锁定对手 0.5 秒后分三次向前移动；期间碰到对手则肘飞并造成 200 伤害、附加 5 秒减速；三次都没碰到则抛出篮球🏀，200 伤害。",
+        short: "锁定对手 0.5 秒后分三次向前移动；期间碰到对手则肘飞并造成 150 伤害、附加 4 秒减速；三次都没碰到则抛出篮球🏀，150 伤害。",
         hud: "三步上篮"
       },
       passive: {
         name: "上梁山去",
         cooldown: 30,
-        short: "被投掷物或体术攻击时 40% 概率用长矛反弹，并进入「林冲」状态 6 秒：长枪在身旁，每 2 秒锁定对手并在 0.5 秒后冲过去长矛横斩 75 伤害；冷却 30 秒。",
-        hud: "林冲反弹 40%"
+        short: "被投掷物或体术攻击时 30% 概率用长矛反弹，并进入「林冲」状态 6 秒：长枪在身旁，每 2 秒锁定对手并在 0.5 秒后冲过去长矛横斩 60 伤害；冷却 30 秒。",
+        hud: "林冲反弹 30%"
       }
     },
     {
@@ -1542,12 +1542,8 @@
   };
   const MUSIC_FILES = {
     menu: [
-      "主界面音乐1-剪影.mp3",
-      "主界面音乐2.mp3",
-      "主界面音乐3.mp3",
-      "主界面4音乐.mp3",
-      "主界面音乐5.mp3",
-      "主界面音乐6.mp3"
+      "主界面音乐1.mp3",
+      "主界面音乐2.mp3"
     ],
     gallery: ["图鉴音乐.mp3"],
     select: ["选择角色音乐.mp3"],
@@ -2673,23 +2669,43 @@
       }
     }, 30000);
     openInfoModal("Update Notice", "更新公告", `
-      <p class="update-lead">v1.2版本已更新，欢迎大家前来游玩！</p>
+      <p class="update-lead">v1.3版本已更新，欢迎大家前来游玩！</p>
       <section>
-        <h3>1. 新增内容</h3>
+        <h3><span class="version-tag">v1.3</span> · 新增内容</h3>
+        <ul>
+          <li>新增 15 个成就，成就总数达到 20 个：资深玩家、一起大乱斗！、不是怎么老被炸呀！、我还能蒸！、火之意志、苦行东南山、优势在我、你很认真嘛……、比白面能蒸、味还中！、我直接打你！、爬塔之路、爬塔新秀、资深爬塔、爬塔大师。</li>
+          <li>「苦行东南山」新增镀层：没有人员倒下的情况下击败蒋王博士，成就页显示镀层徽章与达成时间。</li>
+          <li>新增角色羁绊「B426」：多人模式中同一队伍同时包含鸡哥、扔子、鹿头、赵吊时，全队生命 +200、移速 +10%。</li>
+          <li>新增「宿舍」地图：上下铺、书桌、吊灯等宿舍风格装饰；鹿头获得临时技能「五块二」，老蒋靠近会一起看表并念出「鹿头我看看你手表的五块二！」。</li>
+          <li>宿舍彩蛋「死尸大赛」：参战角色包含至少两名鹿头 / 赵吊 / 鸡哥 / 扔子时触发，随机 1–10 秒后恢复移动，期间每 2 秒回复 50 血；最后恢复者喊出「我去56了！」，其余人大笑，全体主动技能 CD 减少 2 秒，技能 CD 70 秒。</li>
+          <li>主界面 BGM 更换为《乱斗吧！G304》两首主题曲，原六首主界面音乐已移除，主界面按钮显示当前曲目序号。</li>
+        </ul>
+      </section>
+      <section>
+        <h3><span class="version-tag">v1.3</span> · 角色调整</h3>
+        <ul>
+          <li>铸币削弱：三步上篮伤害 200 → 150，减速 5 秒 → 4 秒；上梁山去反弹概率 40% → 30%，林冲状态长矛横斩 75 → 60 伤害。</li>
+          <li>ZC：所有弹墙伤害减半，主动顶飞撞墙 25 → 12.5，被动甩飞撞墙 50 → 25。</li>
+          <li>老蒋：士兵上限 5 → 4（每个 30 血、每 5 秒发射 40 伤害子弹、承担 15% 伤害、主动 CD 18 秒）。</li>
+        </ul>
+      </section>
+      <section>
+        <h3><span class="version-tag">v1.3</span> · 作者的话</h3>
+        <p class="update-author">感谢大家玩到 v1.3！这次补完了成就与宿舍彩蛋，调整了铸币、ZC 和老蒋的强度，也换上了两首新的主界面主题曲。后续还会继续更新，敬请期待。</p>
+      </section>
+      <section>
+        <h3><span class="version-tag">v1.2</span> · 新增内容</h3>
         <ul>
           <li>新增 4 名角色：少爷、机长、石头、厨师，角色总数达到 22 名。</li>
-          <li>新增成就系统：主菜单「成就」，共 20 个成就；解锁时右侧弹窗并播放「开始」音效，记录永久保存在本机。</li>
-          <li>新增资深玩家、多人友伤、多人残局翻盘、火影训练场、Boss 通关 / 三星 / 无伤镀层、公告停留、低血量取胜、鸡哥 / 肖头专属、爬塔累计等 15 个成就。</li>
+          <li>新增成就系统：主菜单「成就」入口、解锁弹窗与本机永久记录；解锁时播放「开始」音效。</li>
           <li>主界面大标题可点击，右侧会弹出小提示「你知道吗，其实设定上我是能互动的……」。</li>
           <li>图鉴改版为「G304花名册」，副标题「群众毕至，神人咸集。」；左侧 401–422 角色长条，右侧显示原图鉴信息。</li>
           <li>手机端花名册支持左右滑动上方立绘切换角色。</li>
           <li>新增 Boss 战胜利过场：蒋王博士退回海峡、离场，随后白旗入场投降，并播放 Boss 战胜利音乐。</li>
-          <li>新增角色羁绊「B426」：多人模式中同一队伍同时包含鸡哥、扔子、鹿头、赵吊时，全队生命 +200、移速 +10%。</li>
-          <li>新增「宿舍」地图：宿舍风格装饰，以及鹿头「五块二」、鹿头 / 赵吊 / 鸡哥 / 扔子「死尸大赛」地图彩蛋。</li>
         </ul>
       </section>
       <section>
-        <h3>2. 角色调整</h3>
+        <h3><span class="version-tag">v1.2</span> · 角色调整</h3>
         <ul>
           <li>鸡哥：地漏伤害改为 100，放置的地漏 11 秒后消失。</li>
           <li>扔子：跳绳不再闪避技能，改为跳绳期间自身大幅加速。</li>
@@ -2703,7 +2719,7 @@
         </ul>
       </section>
       <section>
-        <h3>3. Boss 战优化</h3>
+        <h3><span class="version-tag">v1.2</span> · Boss 战优化</h3>
         <ul>
           <li>「出兵」按挑战者人数释放等量单位，人越多兵越多。</li>
           <li>决堤技能改为从场地上方平滑灌入后生效。</li>
@@ -2714,7 +2730,7 @@
         </ul>
       </section>
       <section>
-        <h3>4. 游戏优化</h3>
+        <h3><span class="version-tag">v1.2</span> · 游戏优化</h3>
         <ul>
           <li>新增成就页面与解锁弹窗，解锁后永久记录。</li>
           <li>「G304花名册」重排为左侧角色长条 + 右侧图鉴信息，手机端滑动立绘换人。</li>
@@ -2723,7 +2739,7 @@
         </ul>
       </section>
       <section>
-        <h3>5. 作者的话</h3>
+        <h3><span class="version-tag">v1.2</span> · 作者的话</h3>
         <p class="update-author">感谢大家玩到 v1.2！这次更新了 4 名新角色、成就系统、花名册改版和 Boss 战胜利过场，后续还会继续补角色与技能，敬请期待。</p>
       </section>
       <section>
@@ -2776,7 +2792,7 @@
           <li>基础主菜单、选人、自动对战和结算流程。</li>
         </ul>
       </section>
-      <p>当前版本：v1.2 · 上一版本：v1.1</p>
+      <p>当前版本：v1.3 · 上一版本：v1.2</p>
     `);
   }
 
@@ -6554,7 +6570,7 @@
       return;
     }
     const current = game.soldiers.filter((soldier) => soldier.hp > 0 && soldier.owner === fighter);
-    if (current.length >= 5) {
+    if (current.length >= 4) {
       const oldest = current[0];
       oldest.hp = 0;
       addFloatingText(oldest.x, oldest.y - 32, "士兵销毁", "#8fc8ff", 14, 0.9);
@@ -7304,7 +7320,7 @@
       return;
     }
     fireProjectileAt(fighter, "basketball", target, {
-      damage: 200,
+      damage: 150,
       radius: 18,
       fromActive: true,
       skill: "三步上篮"
@@ -7355,7 +7371,7 @@
     fighter.facing = Math.atan2(target.y - fighter.y, target.x - fighter.x);
     if (Math.hypot(fighter.x - target.x, fighter.y - target.y) < fighter.r + target.r + 10) {
       dash.hit = true;
-      dealSkillDamage(target, 200, {
+      dealSkillDamage(target, 150, {
         kind: "melee",
         source: fighter,
         skill: "三步上篮",
@@ -7365,9 +7381,9 @@
       });
       const away = Math.atan2(target.y - fighter.y, target.x - fighter.x);
       applyKnockback(target, away, 900, 0.45);
-      target.slowTimer = Math.max(target.slowTimer, 5);
+      target.slowTimer = Math.max(target.slowTimer, 4);
       target.slowFactor = Math.min(target.slowFactor, 0.6);
-      addFloatingText(target.x, target.y - 84, "肘飞！-200", "#fff3c3", 20, 1.1);
+      addFloatingText(target.x, target.y - 84, "肘飞！-150", "#fff3c3", 20, 1.1);
       addShockwave(target.x, target.y, fighter.char.color, 90, 2.2);
       checkVictory();
       fighter.dash = null;
@@ -7399,7 +7415,7 @@
       let diff = Math.abs(toEnemy - fighter.facing);
       diff = Math.min(diff, TAU - diff);
       if (diff < 1.0 || enemy === primary) {
-        dealSkillDamage(enemy, 200, {
+        dealSkillDamage(enemy, 150, {
           kind: "melee",
           source: fighter,
           skill: "上梁山去",
@@ -7407,13 +7423,13 @@
           activeId: "zhubi",
           deferVictory: true
         });
-        addFloatingText(enemy.x, enemy.y - 64, "-200", "#ffffff", 18, 0.8);
+        addFloatingText(enemy.x, enemy.y - 64, "-150", "#ffffff", 18, 0.8);
         addSparks(enemy.x, enemy.y, fighter.char.color, 8, 150);
         hitAny = true;
       }
     }
     if (!hitAny && primary && Math.hypot(primary.x - fighter.x, primary.y - fighter.y) <= 210) {
-      dealSkillDamage(primary, 200, {
+      dealSkillDamage(primary, 150, {
         kind: "melee",
         source: fighter,
         skill: "上梁山去",
@@ -7421,7 +7437,7 @@
         activeId: "zhubi",
         deferVictory: true
       });
-      addFloatingText(primary.x, primary.y - 64, "-200", "#ffffff", 18, 0.8);
+      addFloatingText(primary.x, primary.y - 64, "-150", "#ffffff", 18, 0.8);
       addSparks(primary.x, primary.y, fighter.char.color, 8, 150);
       hitAny = true;
     }
@@ -8730,7 +8746,7 @@
         target.zcFlungAngle = away;
         target.zcFlungTimer = 5;
         target.zcFlungSpeed = 780;
-        target.zcFlungWallDamage = 25;
+        target.zcFlungWallDamage = 12.5;
         addFloatingText(target.x, target.y - 84, "顶飞！", "#c8ffd6", 20, 1.1);
         addShockwave(target.x, target.y, fighter.char.color, 82, 2.2);
         checkVictory();
@@ -8804,7 +8820,7 @@
       target.zcFlungAngle = away;
       target.zcFlungTimer = 5;
       target.zcFlungSpeed = 780;
-      target.zcFlungWallDamage = 50;
+      target.zcFlungWallDamage = 25;
       target.slowTimer = Math.max(target.slowTimer, 10);
       target.slowFactor = Math.min(target.slowFactor, 0.55);
       target.skillCooldown += 2;
@@ -9663,7 +9679,7 @@
       && target.zhubiReflectCooldown <= 0
       && target.passiveSealTimer <= 0
       && target.hp > 0
-      && Math.random() < 0.4) {
+      && Math.random() < 0.3) {
       target.zhubiReflectCooldown = passiveCooldownFor(target, 30);
       target.zhubiLinChongTimer = 6;
       target.zhubiLinChongPulse = 0.2;
@@ -11401,7 +11417,7 @@
                 lockDuration: 0.5,
                 dashDuration: 0.35,
                 cycles: 1,
-                damage: 75,
+                damage: 60,
                 fromActive: false,
                 activeId: "zhubi"
               });
